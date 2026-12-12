@@ -117,7 +117,7 @@ async function screenshot(page: Page, info: TestInfo, label: string) {
 test("entry, accessibility, real artwork and mobile layouts", async ({ page, request }, info) => {
   await page.goto("/"); await expect(page.getByRole("heading", { name: "狼人杀", exact: true })).toBeVisible();
   for (const width of [360, 390, 768, 1440]) { await page.setViewportSize({ width, height: 900 }); await screenshot(page, info, `entry-${width}`); }
-  for (const asset of ["forest", "cardback", "werewolf", "seer", "witch", "guard", "hunter", "villager"]) {
+  for (const asset of ["forest", "cardback", "werewolf", "seer", "witch", "guard", "hunter", "villager", "day", "night", "wolf", "good", "save", "poison"]) {
     const response = await request.get(`/art/${asset}.webp`); expect(response.ok()).toBe(true); expect((await response.body()).byteLength).toBeGreaterThan(10_000);
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -136,15 +136,18 @@ for (const count of [8, 12]) test(`${count} players can begin without viewing or
     if (request.url().endsWith("/commands") && request.postDataJSON()?.operation?.type === "acknowledge") identityRequests.push(request.url());
   });
   try {
-    let control = await host(organizer.page);
-    await control.getByRole("button", { name: "开始发牌" }).click(); await close(organizer.page);
+    if (count === 8) await organizer.page.getByRole("button", { name: "开始游戏", exact: true }).click();
+    else {
+      const start = await host(organizer.page);
+      await start.getByRole("button", { name: "开始发牌" }).click(); await close(organizer.page);
+    }
     await expect.poll(async () => (await status(organizer, room)).phase).toBe("reveal");
     for (const actor of actors) {
       await expect(actor.page.getByRole("button", { name: "查看身份", exact: true })).toBeVisible();
       await expect(actor.page.locator(".identity")).toHaveCount(0);
       await expect(actor.page.getByText("身份确认", { exact: true })).toHaveCount(0);
     }
-    control = await host(organizer.page);
+    let control = await host(organizer.page);
     await expect(control.getByRole("button", { name: "开始首夜" })).toBeEnabled(); await close(organizer.page);
     // Refresh recovers system availability automatically, independently of identity viewing.
     await organizer.page.reload();
@@ -163,7 +166,7 @@ for (const count of [8, 12]) test(`${count} players can begin without viewing or
     await screenshot(actor.page, info, `identity-without-confirmation-${count}`); await close(actor.page);
     await expect(actor.page.locator(".identity")).toHaveCount(0);
     expect(identityRequests).toEqual([]); expect(consoleErrors).toEqual([]);
-    control = await host(organizer.page); await control.getByRole("button", { name: "中止本局", exact: true }).click();
+    control = await host(organizer.page); await control.getByText("更多操作").click(); await control.getByRole("button", { name: "中止本局", exact: true }).click();
     await control.getByRole("button", { name: "确认中止", exact: true }).click();
     await expect.poll(async () => (await status(organizer, room)).phase).toBe("end");
   } finally { for (const actor of actors) await actor.context.close(); }

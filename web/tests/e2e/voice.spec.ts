@@ -240,7 +240,7 @@ test("direct voice, ended clock, interruption, reload and explicit text fallback
     await expect.poll(async () => (await view(context, room)).narration.mode).toBe("text");
     await expect(panel.getByRole("button", { name: "恢复对局" })).toBeEnabled(); await panel.getByRole("button", { name: "恢复对局" }).click();
     await expect.poll(async () => (await view(context, room)).paused).toBe(false);
-    await panel.getByRole("button", { name: "中止本局", exact: true }).click(); await panel.getByRole("button", { name: "确认中止", exact: true }).click();
+    await panel.getByText("更多操作").click(); await panel.getByRole("button", { name: "中止本局", exact: true }).click(); await panel.getByRole("button", { name: "确认中止", exact: true }).click();
     await expect.poll(async () => (await view(context, room)).phase).toBe("end");
     expect(errors).toEqual([]);
   } finally { for (const other of otherContexts) await other.close(); }

@@ -76,7 +76,7 @@ export function makeFixture(scene) {
       ...(lobby ? { ready: i !== 0 && i !== 3 } : { alive: end ? recap.participants[i].alive : !(["day", "vote"].includes(kind) && i === 9) && !(kind === "hunter" && i === 0),
         revealedRole: kind === "hunter" && i === 0 ? "hunter" : null }) })),
     events: lobby ? [] : end ? recap.publicEvents : kind === "hunter" ? [{ type: "roles_dealt" }, { type: "deaths", nightNo: 2, playerIds: ["p1"], revealedHunters: ["p1"] }]
-      : ["day", "vote"].includes(kind) ? recap.publicEvents.slice(0, 2) : [{ type: "roles_dealt" }],
+      : ["day", "vote"].includes(kind) ? [{ type: "roles_dealt" }, { type: "deaths", nightNo: 2, playerIds: ["p10"], revealedHunters: [] }] : [{ type: "roles_dealt" }],
     winner: end ? "wolf" : null, aborted: false, self: { playerId: "p1", seat: 1, isHost }, serverTime: REVIEW_NOW };
   const personal = { playerId: "p1", role: lobby ? null : ownRole, alive: kind !== "hunter", acknowledged: !lobby,
     action: action ? kind : null, completed: false, acceptedAction: null, hunterReaction: kind === "hunter", epochId: state.epochId, windowId: state.windowId,

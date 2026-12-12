@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
-import { ArrowRight, BookOpen, Copy, Eye, History, LogOut, Radio, Settings, Share2, UserMinus, UserRoundPen, Users } from "lucide-react";
+import { Moon, Sun, Trophy, ArrowRight, BookOpen, Copy, Eye, History, LogOut, Radio, Settings, Share2, UserMinus, UserRoundPen, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRoom } from "./use-room";
 import { useNarration } from "./use-narration";
@@ -37,16 +37,33 @@ export function RoomScreen({ roomId }: { roomId: string }) {
   const isReady = "ready" in own && own.ready;
   const seat = (id: string) => `${v.players.find((p) => p.id === id)?.seat ?? "?"} 号`;
   const cue = v.paused ? v.pauseReason === "host_unavailable" ? "正在恢复主持" : "对局已暂停" : v.sheriffElection && v.sheriffElection !== "complete" ? "警长竞选" : v.narration.pending ? "公共公告" : v.nightRole ? `${roleNames[v.nightRole]}${v.phase === "night_close" ? "请闭眼" : v.phase === "night_open" ? "请睁眼" : "行动窗口"}` : phaseNames[v.phase];
+  const ready = v.players.filter(p => "ready" in p && p.ready).length;
+  const day = ["day", "hunter"].includes(v.phase) || v.sheriffElection === "speech";
+  const lastNight = v.events.find(event => event.type === "deaths" && event.nightNo === v.nightNo);
+  const alive = v.players.filter(p => "alive" in p && p.alive).length;
+  const ended = v.phase === "end";
+  const landscape = ended && !v.aborted && (v.winner === "wolf" || v.winner === "good") ? v.winner : day ? "day" : "night";
   const blocked = c.busy || !!c.pending;
   async function openHistory() { try { const data = await request<{ games: typeof history }>(`rooms/${roomId}/recaps`); setHistory(data.games); setPane("history"); } catch (e) { c.setError(e); } }
-  return <main className={`room-page ${v.phase === "lobby" ? "is-lobby" : ""}`}><Brand back="/" /><div className="room-top"><div><span className="eyebrow">THE TABLE / {v.phase === "lobby" ? "ASSEMBLE" : `ROUND ${v.nightNo || "00"}`}</span><h1>{v.phase === "lobby" ? "入席，等夜来" : v.phase === "end" ? winnerName(v.winner, v.aborted) : "这一桌"}</h1></div><div className="room-code"><span>房间号</span><strong>{roomId}</strong><IconButton icon={Share2} label="邀请朋友" onClick={() => setPane("invite")} /></div></div>
+  return <main className={`room-page ${v.phase === "lobby" ? "is-lobby" : ""}`}><Brand back="/" /><div className="room-top"><div><h1>{v.phase === "lobby" ? "入席，等夜来" : ended ? "本局结束" : v.nightNo ? `第 ${v.nightNo} ${day ? "天" : "夜"}` : "发牌"}</h1></div><div className="room-code"><span>房间号</span><strong>{roomId}</strong><IconButton icon={Share2} label="邀请朋友" onClick={() => setPane("invite")} /></div></div>
     {!c.revealed && !c.hostOpen && !!c.error && <div className="error-banner" role="alert">{c.pending ? "有一项请求等待确认" : "状态暂未更新"}<button className="text-link" disabled={c.busy} onClick={() => { if (c.pending) void c.send(); else if (voice.completionRetry) voice.retryCompletion(); else { c.setError(null); void c.sync().catch(c.setError); } }}>{c.pending ? "重试原请求" : voice.completionRetry ? "重试播报确认" : "重新同步"}</button></div>}
     <div className="room-layout"><section className="room-main">{v.phase === "lobby" ? <>
+      {v.self.isHost && ready === capacity && c.leader && voice.ready && !v.narration.pending &&
+        <NextButton className="button primary full-width quick-start" disabled={blocked} onClick={() => void c.send({ type: "start" })}>开始游戏</NextButton>}
       <div className="lobby-actions" data-ready={isReady}><span className="ready-status" role="status">{own.seat} 号 · {isReady ? "已准备" : "未准备"}</span><NextButton busy={c.busy} disabled={blocked} onClick={() => void c.send({ type: "ready", ready: !isReady })}>{isReady ? "取消准备" : "准备好了"}</NextButton><IconButton icon={UserRoundPen} label="修改昵称" onClick={() => { setName(own.name); setPane("rename"); }} /></div>
-      <div className="section-heading"><h2>席位</h2><span>{v.players.length} / {capacity} 人<IconButton icon={v.self.isHost ? UserMinus : Users} label={v.self.isHost ? "管理玩家" : "完整名单"} onClick={() => setPane("roster")} /></span></div><SeatGrid players={v.players} capacity={capacity} ownId={own.id} selected={own.id} mode="lobby" onSelect={(_, n) => { if (!blocked) void c.send({ type: "seat", seat: n }); }} />
+      <div className="section-heading"><h2>席位</h2><span>已入座 {v.players.length}/{capacity} · 已准备 {ready}/{v.players.length}<IconButton icon={v.self.isHost ? UserMinus : Users} label={v.self.isHost ? "管理玩家" : "完整名单"} onClick={() => setPane("roster")} /></span></div>
+      <progress className="ready-meter" aria-label="准备进度" max={capacity} value={ready} />
+      <SeatGrid players={v.players} capacity={capacity} ownId={own.id} selected={own.id} mode="lobby" onSelect={(_, n) => { if (!blocked) void c.send({ type: "seat", seat: n }); }} />
       {v.self.isHost && <button className="button secondary full-width" onClick={() => void c.showHost()}><Radio size={18} aria-hidden />主持控制</button>}</> : <>
-      <div className="public-stage"><div className="stage-line"><span className="eyebrow">{v.nightNo ? `第 ${v.nightNo} 夜` : "发牌"}</span><span className="stage-status">{v.paused ? "暂停" : phaseNames[v.phase]}</span></div><h2>{cue}</h2><WindowCountdown view={v} receivedAt={c.receivedAt} />
-        {v.phase !== "end" && <div className="neutral-identity"><div className="back-art" aria-hidden /><button className="button secondary" onClick={() => void c.showPrivate()}><Eye size={18} aria-hidden />{v.phase === "reveal" ? "查看身份" : "查看当前任务"}</button></div>}
+      <div className="public-stage" data-scene={landscape}>
+        <div className="landscape" key={landscape} aria-hidden />
+        <div className="stage-line">{ended ? <Trophy size={18}/> : day ? <Sun size={18}/> : <Moon size={18}/>}
+          <span>{ended && <>{v.nightNo} 夜 · {v.durationMs != null && `${Math.floor(v.durationMs/60000)} 分 ${Math.floor(v.durationMs/1000)%60} 秒 · `}</>}{alive}/{v.players.length} 人存活</span>
+        </div>
+        <h2 className="stage-status">{ended ? winnerName(v.winner, v.aborted) : cue}</h2>
+        <WindowCountdown view={v} receivedAt={c.receivedAt} />
+        {day && lastNight?.type === "deaths" && <p className="night-news">{lastNight.playerIds.length ? "昨夜出局：" + lastNight.playerIds.map(seat).join("、") : "昨夜平安"}</p>}
+        {!ended && <button className="neutral-identity" onClick={() => void c.showPrivate()}><span className="back-art" aria-hidden /><span className="button secondary"><Eye size={18} aria-hidden />{v.phase === "reveal" ? "查看身份" : "查看当前任务"}</span></button>}
         {v.phase === "end" && <div className="end-actions"><Link className="button primary" href={`/r/${roomId}/recap/${v.epochId}`}>查看本局复盘<ArrowRight size={18} aria-hidden /></Link>{v.self.isHost && <button className="button secondary" disabled={blocked || !c.leader || !!v.narration.pending} onClick={() => void c.send({ type: "restart" })}>下一局</button>}</div>}
       </div><div className="section-heading"><h2>这一桌的人</h2><span>{own.seat} 号 · 本人<IconButton icon={Users} label="完整名单" onClick={() => setPane("roster")} /></span></div><SeatGrid players={v.players} ownId={own.id} />
       {v.self.isHost && <button className="button secondary full-width host-entry" onClick={() => void c.showHost()}><Radio size={18} aria-hidden />主持控制</button>}

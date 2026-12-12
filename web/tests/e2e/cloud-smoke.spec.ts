@@ -72,7 +72,7 @@ test("seven-player patch: browser enrollment, recovery, Qwen voice and first act
     await pages[wolf]!.screenshot({ path: info.outputPath("seven-first-action.png") });
     await host.keyboard.press("Escape");
     await host.getByRole("button", { name: "主持控制", exact: true }).click();
-    await control.getByRole("button", { name: "中止本局", exact: true }).click();
+    await control.getByText("更多操作").click(); await control.getByRole("button", { name: "中止本局", exact: true }).click();
     await control.getByRole("button", { name: "确认中止", exact: true }).click();
     await expect.poll(async () => (await view()).aborted).toBe(true);
     expect(errors).toEqual([]);

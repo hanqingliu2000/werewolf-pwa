@@ -9,7 +9,7 @@
 - 台词：`web/src/narration/script.json`。
 - 生成参数：`web/src/narration/voice.json`。
 - 发布素材：`web/public/audio/host-zh-v8/`，48段原速MP3、96段1.5/2倍保音调MP3。
-- 八张原创WebP：`web/public/art/`，含场景、牌背、六角色立绘。
+- 十四张原创WebP：`web/public/art/`，含五张场景、两张药剂、牌背、六角色立绘。
 - Noto Serif SC本地字体与OFL：`web/public/fonts/`。
 - 文件指纹及来源由各素材目录的 `manifest.json` 保存。
 

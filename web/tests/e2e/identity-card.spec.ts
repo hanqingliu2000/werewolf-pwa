@@ -48,6 +48,7 @@ test("six identity portraits are prominent, uncropped and privately dismissible 
     await expect(panel.getByRole("button", { name: "确认身份", exact: true })).toHaveCount(0);
     await panel.locator(".identity-card img").evaluate((element) => (element as HTMLImageElement).decode());
     await page.evaluate(() => document.fonts.ready);
+    await panel.evaluate(el => Promise.all(el.getAnimations({ subtree:true }).map(a => a.finished)));
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
       const layout = await panel.evaluate((element) => {

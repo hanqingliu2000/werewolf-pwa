@@ -14,6 +14,11 @@ Generated October 7, 2026. prod1.0 uses eight original WebP images generated wit
 | `guard.webp` | Guard identity |
 | `hunter.webp` | Hunter identity |
 | `villager.webp` | Villager identity |
+| `day.webp`, `night.webp` | Day and night scenes |
+| `good.webp`, `wolf.webp` | Victory scenes |
+| `save.webp`, `poison.webp` | Witch potions |
+
+The last six images were generated on 2026-12-12 using the entry scene as a style reference, sliced and encoded as WebP.
 
 ## Generation Descriptions
 

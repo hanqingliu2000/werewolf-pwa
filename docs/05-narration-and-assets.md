@@ -9,7 +9,7 @@ Baseline: prod1.0, October 13, 2026.
 - Script: `web/src/narration/script.json`.
 - Generation parameters: `web/src/narration/voice.json`.
 - Published bank: `web/public/audio/host-zh-v8/`, with 48 original-speed MP3s and 96 pitch-preserving 1.5x/2x MP3s.
-- Eight original WebP images in `web/public/art/`: scene, card back, and six role portraits.
+- Fourteen original WebP images in `web/public/art/`: five scenes, two potions, a card back and six role portraits.
 - Local Noto Serif SC font and OFL in `web/public/fonts/`.
 - Each asset directory's `manifest.json` records fingerprints and provenance.
 

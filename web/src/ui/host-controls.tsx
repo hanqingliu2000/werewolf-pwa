@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Pause, Play, RotateCcw, Square, UserMinus } from "lucide-react";
+import { Check, Pause, Play, RotateCcw, Settings, Square, UserMinus } from "lucide-react";
 import { IconButton, NextButton, SeatGrid } from "./components";
 import { phaseNames, roleNames } from "./content";
 import { errorText } from "./api";
@@ -14,13 +14,12 @@ export function HostControls({ controller: c, voice }: { controller: RoomControl
   if (!host) return <p role="status">正在同步主持状态</p>;
   const dirty = target !== undefined && target !== host.dayDraft?.targetId;
   const seat = (id: string | null) => id ? `${v.players.find((p) => p.id === id)?.seat} 号` : "无人出局";
-  return <div className="host-controls"><div className="host-mode"><span className="eyebrow">PUBLIC HOST</span><strong>{voice.mode === "text" ? "文字主持" : "语音主持"}</strong><span className={c.leader ? "success" : "muted"}>{c.leader ? "当前页面主持" : "另一页面主持中"}</span></div>
+  return <div className="host-controls"><div className="host-mode"><strong>{voice.mode === "text" ? "文字主持" : "语音主持"}</strong>{voice.mode === "voice" && <span>{voice.rate}×</span>}<span className={c.leader ? "success" : "muted"}>{c.leader ? "当前页面主持" : "另一页面主持中"}</span></div>
     {!c.leader && <NextButton onClick={() => void c.claim()}>使用当前页面主持</NextButton>}
     {!!c.error && <p className="error" role="alert">{errorText(c.error)}</p>}
     {c.pending && <button className="button secondary full-width" disabled={c.busy} onClick={() => void c.send()}>重试原请求</button>}
     {voice.completionRetry && !c.pending && <button className="button secondary full-width" disabled={blocked} onClick={voice.retryCompletion}><RotateCcw size={18} aria-hidden />重试播报确认</button>}
-    <VoiceControls voice={voice} disabled={blocked} changeAllowed={["lobby", "end"].includes(v.phase) || v.paused} />
-    <section className="host-cue"><span className="eyebrow">当前公开指令</span><h3>{v.narration.pending ? "公共公告" : v.nightRole ? `${roleNames[v.nightRole]}${v.phase === "night_close" ? "请闭眼" : "请睁眼"}` : phaseNames[v.phase]}</h3>
+    <section className="host-cue"><h3>{v.narration.pending ? "公共公告" : v.nightRole ? `${roleNames[v.nightRole]}${v.phase === "night_close" ? "请闭眼" : "请睁眼"}` : phaseNames[v.phase]}</h3>
       {voice.text && <p className="cue-caption">{voice.text}</p>}
       {v.narration.pending ? voice.mode === "text" ? <NextButton disabled={blocked} onClick={() => void c.send({ type: "announcement_done", cueId: v.narration.pending!.id })}>公开公告已读完</NextButton> : <p role="status">{v.paused ? "公告尚未播完" : "等待公共播报完成"}</p> : null}
       {v.paused ? v.pauseReason === "host_unavailable" ? <p role="status">正在自动恢复主持</p> : <NextButton disabled={blocked || !voice.ready || (voice.mode === "text" && !!v.narration.pending)} onClick={() => void c.send({ type: "resume" })}><Play size={18} aria-hidden />恢复对局</NextButton>
@@ -40,10 +39,14 @@ export function HostControls({ controller: c, voice }: { controller: RoomControl
             : <NextButton disabled={blocked || v.paused || dirty || !!v.narration.pending} onClick={() => setPublish(host.draftId)}>发布结果</NextButton>}
       </div>}
     </section>}
+    <details className="broadcast" open={v.phase === "lobby" || v.phase === "end" || v.paused || !!voice.problem || voice.status === "failed"}>
+      <summary><Settings size={16} />播报设置</summary>
+      <VoiceControls voice={voice} disabled={blocked} changeAllowed={["lobby", "end"].includes(v.phase) || v.paused} />
+    </details>
     {v.phase === "lobby" && <section className="host-roster"><h3>席位维护</h3>{v.players.filter((p) => p.id !== v.self.playerId).map((p) => <div key={p.id}><span>{p.seat} 号 · {p.name}</span><IconButton icon={UserMinus} label={`移除${p.seat}号`} disabled={blocked} onClick={() => { if (window.confirm(`移除 ${p.seat} 号 ${p.name}？`)) void c.send({ type: "kick", playerId: p.id }); }} /></div>)}</section>}
     {!["lobby", "end"].includes(v.phase) && <section className="host-maintenance">{!v.paused && <button className="button secondary" disabled={blocked} onClick={() => void c.send({ type: "pause" })}><Pause size={18} aria-hidden />暂停对局</button>}
-      {abort ? <div className="confirm-inline"><p>确认中止本局？</p><button className="button danger" disabled={blocked} onClick={() => { setAbort(false); void c.send({ type: "abort" }); }}>确认中止</button><button className="text-link" onClick={() => setAbort(false)}>取消</button></div>
-        : <button className="text-link danger-text" disabled={blocked} onClick={() => setAbort(true)}><Square size={16} aria-hidden />中止本局</button>}
+      <details><summary>更多操作</summary>{abort ? <div className="confirm-inline"><p>确认中止本局？</p><button className="button danger" disabled={blocked} onClick={() => { setAbort(false); void c.send({ type: "abort" }); }}>确认中止</button><button className="text-link" onClick={() => setAbort(false)}>取消</button></div>
+        : <button className="text-link danger-text" disabled={blocked} onClick={() => setAbort(true)}><Square size={16} aria-hidden />中止本局</button>}</details>
     </section>}
   </div>;
 }

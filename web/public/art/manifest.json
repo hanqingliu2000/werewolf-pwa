@@ -79,6 +79,66 @@
       "sha256": "a1976d968f3009398df961869cd4ecccc8870eea7a6c924ed3d86e9aa6f57b79",
       "source": "built-in image_gen",
       "generatedOn": "2026-10-07"
+    },
+    {
+      "name": "day",
+      "path": "public/art/day.webp",
+      "bytes": 92910,
+      "width": 619,
+      "height": 410,
+      "sha256": "ea1e0832a726d128be904776ad610b1defdd7602d66315ed39e74d7c8b9f0b0e",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "night",
+      "path": "public/art/night.webp",
+      "bytes": 70256,
+      "width": 619,
+      "height": 410,
+      "sha256": "f96a456cb7de21e4bcf397261527fe7ad2d203b5c3b67a496b77596eff3ce899",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "good",
+      "path": "public/art/good.webp",
+      "bytes": 100764,
+      "width": 619,
+      "height": 410,
+      "sha256": "9453e744e1d63f9e9a0d5719f50cd9ee8510af8b44cd5ad6d0104050fb51ba7f",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "wolf",
+      "path": "public/art/wolf.webp",
+      "bytes": 61178,
+      "width": 619,
+      "height": 410,
+      "sha256": "2b1914ee09e8c6010b6f8735205111ad265f2c382583107f6c02bb952e379d45",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "save",
+      "path": "public/art/save.webp",
+      "bytes": 28934,
+      "width": 619,
+      "height": 410,
+      "sha256": "d8b8f5bab93068ce28601722fe5cb55570136d1a6e93eda2a143e68133d92cc6",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "poison",
+      "path": "public/art/poison.webp",
+      "bytes": 21622,
+      "width": 619,
+      "height": 410,
+      "sha256": "3bcd4838d93220d58dea3c68fe03f02701683c56f1502a4ef5b1440c1fea4f6a",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
     }
   ]
 }

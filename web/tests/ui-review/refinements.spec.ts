@@ -75,7 +75,7 @@ test("public cardback is larger, uncropped and leaves the task entry usable at a
   for (const viewport of viewports) {
     await page.setViewportSize(viewport); await page.evaluate(() => scrollTo(0, 0));
     const layout = await art.evaluate((element) => {
-      const r = element.getBoundingClientRect(); const control = element.parentElement!.querySelector("button")!.getBoundingClientRect();
+      const r = element.getBoundingClientRect(); const control = element.parentElement!.querySelector(".button")!.getBoundingClientRect();
       return { width: r.width, ratio: r.width / r.height, background: getComputedStyle(element).backgroundImage,
         fit: getComputedStyle(element).backgroundSize, gap: control.top - r.bottom, controlBottom: control.bottom,
         horizontalScroll: document.documentElement.scrollWidth > innerWidth };
@@ -91,8 +91,26 @@ test("public cardback is larger, uncropped and leaves the task entry usable at a
     expect(box!.width).toBeGreaterThanOrEqual(44); expect(box!.height).toBeGreaterThanOrEqual(44);
     expect(box!.y).toBeGreaterThanOrEqual(0); expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
   }
-  await button.click();
+  await art.click();
   await expect(page.getByRole("dialog", { name: "本人私密视角" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".identity-card")).toHaveCount(0);
+});
+
+test("day summary, host ballot and independent recap views", async ({page}) => {
+  await page.setViewportSize({width:360,height:667});
+  await page.goto("/r/FA000011?reviewScene=S11");
+  await expect(page.locator(".night-news")).toHaveText("昨夜出局：10 号");
+  await page.goto("/r/FA000010?reviewScene=S10");
+  await expect(page.locator(".vote-form .seat").last()).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".voice-controls")).toBeHidden();
+  await page.getByText("播报设置").click();
+  await expect(page.locator(".voice-controls")).toBeVisible();
+  await page.goto("/?scene=S14&mode=phone");
+  const frame = page.frameLocator("#preview");
+  for (const [label,selector] of [["逐夜记录",".night-recap"],["关键事件",".recap-public"],["身份揭晓",".role-gallery"]] as const) {
+    await frame.getByRole("button",{name:label}).click();
+    await expect(frame.locator(selector)).toBeVisible();
+    await expect(frame.locator(".recap-page>section:not(.recap-heading):visible")).toHaveCount(1);
+  }
 });

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { preset, validateConfig } from "../game/config";
-import { Brand, ConfigEditor, IconButton, Modal, NextButton, RuleList } from "./components";
+import { ConfigEditor, IconButton, Modal, NextButton, RuleList } from "./components";
 import { ApiError, errorText, initialize, request } from "./api";
 import type { Receipt } from "./contracts";
 import type { RuleConfig } from "../game/types";
@@ -48,7 +48,7 @@ export function Entry({ initialMode = "create", initialRoom = "" }: { initialMod
     } catch (e) { setError(errorText(e)); if (!(e instanceof ApiError) || !["NETWORK_UNKNOWN", "INTERNAL_ERROR"].includes(e.code)) setPending(null); }
     finally { setBusy(false); }
   }
-  return <main className="entry-page"><section className="entry-scene"><Brand /><div className="scene-copy"><span className="eyebrow">THE NIGHT IS OURS</span><h1>狼人杀</h1><p className="scene-cue">天黑，请闭眼。</p></div><div className="entry-nav"><div className="entry-tabs" role="group" aria-label="入场方式"><button type="button" aria-pressed={mode === "create"} onClick={() => { setMode("create"); setPending(null); setError(""); }}>创建房间</button><button type="button" aria-pressed={mode === "join"} onClick={() => { setMode("join"); setPending(null); setError(""); }}>加入房间</button></div><IconButton icon={BookOpen} label="查看游戏规则" onClick={() => setRules(true)} /></div></section>
+  return <main className="entry-page"><section className="entry-scene"><div className="scene-copy"><h1>狼人杀</h1><p className="scene-cue">天黑，请闭眼。</p></div><div className="entry-nav"><div className="entry-tabs" role="group" aria-label="入场方式"><button type="button" aria-pressed={mode === "create"} onClick={() => { setMode("create"); setPending(null); setError(""); }}>创建房间</button><button type="button" aria-pressed={mode === "join"} onClick={() => { setMode("join"); setPending(null); setError(""); }}>加入房间</button></div><IconButton icon={BookOpen} label="查看游戏规则" onClick={() => setRules(true)} /></div></section>
     <section className="entry-workspace"><div className="entry-form">
       {recent && <Link className="recent-room" href={`/r/${recent}`}>继续房间 {recent}<ArrowUpRight size={18} aria-hidden /></Link>}
       <form onSubmit={submit} aria-label={mode === "create" ? "创建房间" : "加入房间"}>
@@ -57,7 +57,7 @@ export function Entry({ initialMode = "create", initialRoom = "" }: { initialMod
         {invitation && mode === "join" && <div className="invite-summary"><span>{invitation.phase === "lobby" ? "集结中" : "对局已开始"}</span><strong>{invitation.occupiedSeats.length} / {Object.values(invitation.config.roles).reduce((a, b) => a + b, 0)} 人</strong><button className="text-link" type="button" onClick={() => setRules(true)}>本局规则</button></div>}
         {error && <p className="error" role="alert">{error}</p>}<NextButton type="submit" busy={busy} disabled={!ready || (mode === "join" && !invitation)}>{pending ? "重试原请求" : mode === "create" ? "创建房间" : "加入房间"}</NextButton>
         {pending && !busy && <button type="button" className="text-link" onClick={() => { setPending(null); setError(""); }}>重新核对输入</button>}
-      </form></div><aside className="entry-aside"><span className="eyebrow">THE TABLE</span><h2>月下的席位</h2><div className="back-art" role="img" aria-label="统一月纹牌背" /><div className="aside-rule"><span>本局胜负</span><strong>{(invitation?.config ?? config).winMode === "edge" ? "屠边" : "人数胜负"}</strong></div><div className="aside-rule"><span>主持方式</span><strong>文字主持</strong></div></aside></section>
+      </form></div><aside className="entry-aside"><h2>月下的席位</h2><div className="back-art" role="img" aria-label="统一月纹牌背" /><div className="aside-rule"><span>本局胜负</span><strong>{(invitation?.config ?? config).winMode === "edge" ? "屠边" : "人数胜负"}</strong></div><div className="aside-rule"><span>主持方式</span><strong>文字 / 语音</strong></div></aside></section>
     <Modal open={rules} title="公开规则" onClose={() => setRules(false)}><RuleList config={invitation?.config ?? config} /></Modal>
   </main>;
 }

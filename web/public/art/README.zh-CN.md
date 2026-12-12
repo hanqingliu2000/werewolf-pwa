@@ -14,6 +14,11 @@
 | `guard.webp` | 守卫身份 |
 | `hunter.webp` | 猎人身份 |
 | `villager.webp` | 平民身份 |
+| `day.webp`、`night.webp` | 昼夜场景 |
+| `good.webp`、`wolf.webp` | 阵营胜利 |
+| `save.webp`、`poison.webp` | 女巫药剂 |
+
+后六张于 2026-12-12 以入口场景为风格参考生成，按格切分后转为 WebP。
 
 ## 生成描述
 

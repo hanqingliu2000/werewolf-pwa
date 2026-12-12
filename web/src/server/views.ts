@@ -37,6 +37,8 @@ export function publicView(room: Room) {
       remainingMs: game.window.remainingMs, ...(game.window.waiting ? { waiting: true } : {}) } : null,
     players: room.members.map(({ id, seat, name, ready }) => ({ id, seat, name,
       ...(game ? { alive: !dead.has(id), revealedRole: hunters.has(id) ? "hunter" as const : null } : { ready }) })),
+    ...(game?.phase === "end" && room.usage?.gameStartedAt != null
+      ? { durationMs: Math.max(0, game.updatedAt - room.usage.gameStartedAt) } : {}),
     events: game?.publicEvents ?? [], winner: game?.winner ?? null, aborted: game?.aborted ?? false,
   };
 }
