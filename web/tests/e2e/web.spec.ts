@@ -296,7 +296,8 @@ for (const voice of [false, true]) for (const count of [7, 8, 10, 12]) test(`${c
           await expect.poll(async () => (await status(organizer, room)).phase, { timeout: 35_000 }).toBe("night_close");
         }
         if (!voice) { control = await host(organizer.page); await control.getByRole("button", { name: "当前指令完成" }).click(); await close(organizer.page); }
-        else await expect.poll(async () => (await status(organizer, room)).phase, { timeout: 30_000 }).not.toBe("night_close");
+        // The cached public snapshot may still precede the host's acknowledgement.
+        await expect.poll(async () => (await status(organizer, room)).phase, { timeout: 30_000 }).not.toBe("night_close");
         publicState = await status(organizer, room);
       }
       expect(publicState.phase).toBe("dawn");
@@ -312,8 +313,8 @@ for (const voice of [false, true]) for (const count of [7, 8, 10, 12]) test(`${c
         control = await host(organizer.page); await control.getByRole("button", { name: "竞选完成，公布昨夜结果", exact: true }).click(); await close(organizer.page);
       }
       if (!voice) { control = await host(organizer.page); await control.getByRole("button", { name: "发布出局公告" }).click(); await close(organizer.page); }
-      else {
-        await expect.poll(async () => (await status(organizer, room)).phase, { timeout: 30_000 }).not.toBe("dawn");
+      await expect.poll(async () => (await status(organizer, room)).phase, { timeout: 30_000 }).not.toBe("dawn");
+      if (voice) {
         await expect.poll(async () => (await status(organizer, room)).narration.pending, { timeout: 60_000 }).toBeNull();
       }
       publicState = await status(organizer, room);
