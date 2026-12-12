@@ -42,7 +42,7 @@ test("six identity portraits are prominent, uncropped and privately dismissible 
     api.state.windowId = `${phase}-${role}`; api.personal.role = role;
     await page.goto("/r/ABCDEF12");
     await expect(page.locator(".identity-card")).toHaveCount(0);
-    await page.getByRole("button", { name: /查看身份|查看当前任务/ }).click();
+    await page.getByRole("button", { name: /查看身份|查看我的身份|查看当前任务/ }).click();
     await expect(panel.locator(".identity-card h3")).toHaveText(roleNames[role]);
     await expect(panel.locator(".identity-card p")).toHaveText(roleRules[role]);
     await expect(panel.getByRole("button", { name: "确认身份", exact: true })).toHaveCount(0);
@@ -82,14 +82,14 @@ test("long private records never push hide controls away and backgrounding conce
   api.state.phase = "night_open"; api.state.nightNo = 13; api.state.nightRole = "guard";
   api.personal.reports = Array.from({ length: 12 }, (_, i) => ({ nightNo: i + 1, targetId: "p2", alignment: "good" }));
   await page.setViewportSize({ width: 360, height: 560 }); await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/r/ABCDEF12"); await page.getByRole("button", { name: "查看当前任务", exact: true }).click();
+  await page.goto("/r/ABCDEF12"); await page.getByRole("button", { name: /^(查看我的身份|查看当前任务)$/ }).click();
   const panel = page.getByRole("dialog", { name: "本人私密视角" }); const hide = panel.getByRole("button", { name: "收起私密信息", exact: true });
   await expect(panel.locator(".private-records>div")).toHaveCount(12);
   const before = await hide.boundingBox(); expect(before!.y + before!.height).toBeLessThanOrEqual(560);
   await panel.locator(".private-scroll").evaluate((element) => { element.scrollTop = element.scrollHeight; });
   expect(await hide.boundingBox()).toEqual(before);
   await hide.focus(); await page.keyboard.press("Enter"); await expect(panel).not.toBeVisible();
-  await page.getByRole("button", { name: "查看当前任务", exact: true }).click();
+  await page.getByRole("button", { name: /^(查看我的身份|查看当前任务)$/ }).click();
   await expect(panel).toBeVisible();
   await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" }); document.dispatchEvent(new Event("visibilitychange")); });
   await expect(panel).not.toBeVisible(); await expect(page.locator(".identity-card")).toHaveCount(0);

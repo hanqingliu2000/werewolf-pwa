@@ -45,7 +45,7 @@ test("production: 12 independent players complete a real-time voice game, recap 
   async function privatePanel(actor: Actor) {
     const panel = actor.page.getByRole("dialog", { name: "本人私密视角" });
     await expect(async () => {
-      if (!await panel.isVisible()) await actor.page.getByRole("button", { name: /查看身份|查看当前任务/ }).click({ timeout: 2000 });
+      if (!await panel.isVisible()) await actor.page.getByRole("button", { name: /查看身份|查看我的身份|查看当前任务/ }).click({ timeout: 2000 });
       await expect(panel).toBeVisible({ timeout: 1500 });
     }).toPass({ timeout: 8000, intervals: [200, 500, 1000] });
     return panel;

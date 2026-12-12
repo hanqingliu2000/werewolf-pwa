@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { Check, EyeOff, Moon, Eclipse, FlaskConical, Shield, Crosshair, Lamp } from "lucide-react";
-import { IconButton } from "./components";
 import { PrivateAction } from "./private-action";
 import { WolfTeam } from "./wolf-team";
 import { roleNames, roleRules } from "./content";
@@ -46,5 +45,5 @@ export function PrivateTask({ controller: c }: { controller: RoomController }) {
     {!!info.reports?.length && <section className="private-records"><h3>本人查验记录</h3>{info.reports.map((r) => <div key={r.nightNo}><span>第 {r.nightNo} 夜</span><strong>{seat(r.targetId)}</strong><span>{r.alignment === "wolf" ? "狼人阵营" : "好人阵营"}</span></div>)}</section>}
     {!!info.wolfHistory?.length && <section className="private-records"><h3>历次刀口目标</h3>{info.wolfHistory.map((r) => <div key={r.nightNo}><span>第 {r.nightNo} 夜</span><strong>{r.targetId ? seat(r.targetId) : "空刀"}</strong></div>)}</section>}
     <WolfTeam info={info} />
-  </div><div className="privacy-close"><IconButton icon={EyeOff} label="收起私密信息" onClick={c.conceal} /></div></div>;
+  </div><div className="privacy-close"><button className="button secondary" aria-label="收起私密信息" onClick={c.conceal}><EyeOff size={18} aria-hidden />收起身份</button></div></div>;
 }

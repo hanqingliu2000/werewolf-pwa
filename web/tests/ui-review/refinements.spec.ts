@@ -64,10 +64,10 @@ test("seat footer stays and private panels omit redundant visible labels without
   await page.screenshot({ path: info.outputPath("S08-simplified.png") });
 });
 
-test("public cardback is larger, uncropped and leaves the task entry usable at all viewport sizes", async ({ page }, info) => {
+test("day cardback is compact, uncropped and leaves the task entry usable at all viewport sizes", async ({ page }, info) => {
   await page.goto("/r/FA000011?reviewScene=S11");
   const art = page.locator(".neutral-identity .back-art");
-  const button = page.getByRole("button", { name: "查看当前任务", exact: true });
+  const button = page.getByRole("button", { name: "查看我的身份", exact: true });
   await expect(art).toBeVisible();
   const resource = await page.request.get("/art/cardback.webp");
   expect(resource.ok()).toBe(true); expect((await resource.body()).byteLength).toBeGreaterThan(10_000);
@@ -75,15 +75,14 @@ test("public cardback is larger, uncropped and leaves the task entry usable at a
   for (const viewport of viewports) {
     await page.setViewportSize(viewport); await page.evaluate(() => scrollTo(0, 0));
     const layout = await art.evaluate((element) => {
-      const r = element.getBoundingClientRect(); const control = element.parentElement!.querySelector(".button")!.getBoundingClientRect();
+      const r = element.getBoundingClientRect(); const control = element.closest("button")!.getBoundingClientRect();
       return { width: r.width, ratio: r.width / r.height, background: getComputedStyle(element).backgroundImage,
-        fit: getComputedStyle(element).backgroundSize, gap: control.top - r.bottom, controlBottom: control.bottom,
+        fit: getComputedStyle(element).backgroundSize, contained: r.top >= control.top && r.bottom <= control.bottom, controlBottom: control.bottom,
         horizontalScroll: document.documentElement.scrollWidth > innerWidth };
     });
-    if (viewport.width <= 768 && viewport.height <= 700) expect(layout.width).toBe(64);
-    else { expect(layout.width).toBeGreaterThanOrEqual(220); expect(layout.width).toBeLessThanOrEqual(240); }
+    expect(layout.width).toBe(viewport.height <= 680 ? 36 : 45);
     expect(layout.ratio).toBeCloseTo(0.75, 2); expect(layout.background).toContain("/art/cardback.webp");
-    expect(layout.fit).toBe("contain"); if (viewport.height > 700) expect(layout.gap).toBeGreaterThanOrEqual(8); expect(layout.horizontalScroll).toBe(false);
+    expect(layout.fit).toBe("contain"); expect(layout.contained).toBe(true); expect(layout.horizontalScroll).toBe(false);
     if (viewport.height >= 800) expect(layout.controlBottom).toBeLessThanOrEqual(viewport.height);
     if ([390, 1440].includes(viewport.width)) await page.screenshot({ path: info.outputPath(`S11-${viewport.width}.png`) });
     await button.scrollIntoViewIfNeeded();

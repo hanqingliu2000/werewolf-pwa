@@ -27,7 +27,7 @@ async function reveal(page: Page) {
   const panel = page.getByRole("dialog", { name: "本人私密视角" });
   // Opening is read-only; a phase-sync conceal can invalidate the first click without losing any action.
   await expect(async () => {
-    if (!await panel.isVisible()) await page.getByRole("button", { name: /查看身份|查看当前任务/ }).click({ timeout: 2000 });
+    if (!await panel.isVisible()) await page.getByRole("button", { name: /查看身份|查看我的身份|查看当前任务/ }).click({ timeout: 2000 });
     await expect(panel).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 15_000, intervals: [250, 500, 1000] });
   return panel;

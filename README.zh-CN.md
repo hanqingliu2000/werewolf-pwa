@@ -10,15 +10,15 @@
 
 **[直接开始一局 →](https://werewolf-web-v2.vercel.app/)** · [先听听主持声音](https://werewolf-web-v2.vercel.app/audio/host-zh-v8/index.html)
 
-**发布状态：**prod1.0.1已上线，包含7人支持和校准节奏后的Qwen V8语音。云端迁移、候选验收与正式站复核均已通过。VoxCPM2只保留为未采用的本地实验，游戏不使用该模型。
+**发布状态：** GitHub 版本 prod1.1.0 更新了大厅、角色行动、主持控制与复盘。正式站独立部署，上一次完成线上验收的版本为 prod1.0.1。
 
 **文档提供英语和简体中文版本，默认展示英语。应用界面、游戏流程和语音播报仍使用中文，不新增英语游戏模式。**
 
 适合朋友聚会、校园社团和小型桌游活动。开发者已带朋友实测9人和10人局，玩家未反馈明显操作障碍；非开发者首次独立组织一局的体验仍待验证。欢迎通过 [Issues](https://github.com/hanqingliu2000/werewolf-pwa/issues) 分享真实对局反馈。
 
-**当前补丁：prod1.0.1** · 应用包 `1.0.1` · 规则标识 `werewolf-web-v1` · 音频 `host-zh-v8`
+**当前版本：prod1.1.0** · 应用包 `1.1.0` · 规则标识 `werewolf-web-v1` · 音频 `host-zh-v8`
 
-[进入正式站](https://werewolf-web-v2.vercel.app/) · [当前语音试听](https://werewolf-web-v2.vercel.app/audio/host-zh-v8/index.html) · [GitHub Release](https://github.com/hanqingliu2000/werewolf-pwa/releases/tag/prod1.0.1) · [发布说明](releases/prod1.0.1.zh-CN.md) · [文档目录](docs/README.zh-CN.md) · [安全策略](SECURITY.zh-CN.md)
+[进入正式站](https://werewolf-web-v2.vercel.app/) · [当前语音试听](https://werewolf-web-v2.vercel.app/audio/host-zh-v8/index.html) · [GitHub Release](https://github.com/hanqingliu2000/werewolf-pwa/releases/tag/prod1.1.0) · [发布说明](releases/prod1.1.0.zh-CN.md) · [文档目录](docs/README.zh-CN.md) · [安全策略](SECURITY.zh-CN.md)
 
 ## 目录
 
