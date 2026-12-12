@@ -22,6 +22,7 @@
 | [部署与维护](19-cloud-deployment.zh-CN.md) | 配置、发布、清理和回退 |
 | [安全报告](security-prod1.0.zh-CN.md) | 首发检查的历史结果与边界 |
 | [prod1.0发布说明](../releases/prod1.0.zh-CN.md) | 首次正式发布与实际验收 |
+| [prod1.1.1 发布说明](../releases/prod1.1.1.zh-CN.md) | 依赖安全更新及上线验收 |
 | [prod1.1.0 发布说明](../releases/prod1.1.0.zh-CN.md) | 对局界面、主持控制与复盘更新 |
 | [prod1.0.1发布说明](../releases/prod1.0.1.zh-CN.md) | 7人支持、Qwen节奏修复和补丁验收 |
 
