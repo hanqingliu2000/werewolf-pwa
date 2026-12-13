@@ -1,0 +1,1550 @@
+{
+  "version": "host-zh-v9",
+  "rulesVersion": "werewolf-web-v1",
+  "language": "Chinese",
+  "speaker": "Uncle_Fu",
+  "sourceModel": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "style": {
+    "id": "neutral",
+    "name": "平直播报",
+    "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。",
+    "approvedPilotSha256": "3a0884136aa41e51d5cf91a3101f67e9e833d35f99c864e9a4bf9f077f2642ae",
+    "approvedAt": "2026-10-07"
+  },
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit",
+  "revision": "f35faf19b0cc2160865af64ecf0f22f83d335135",
+  "precision": "4-bit MLX conversion",
+  "license": "Apache-2.0",
+  "runtime": {
+    "mlx-audio": "0.5.8",
+    "mlx": "0.32.3",
+    "transformers": "5.19.0",
+    "imageio-ffmpeg": "0.6.0"
+  },
+  "generationDefaults": {
+    "temperature": 0.7,
+    "maxTokens": 512,
+    "topK": 50,
+    "topP": 1,
+    "repetitionPenalty": 1.05
+  },
+  "review": {
+    "styleSelection": "neutral pilot approved by user",
+    "signalAndAsr": "local signal and ASR review passed",
+    "paceListening": "pending user audition",
+    "humanPhoneListening": "pending",
+    "listening": "Assistant audio review of all V8 rates and V9 replacements; user audition pending"
+  },
+  "normalization": {
+    "integratedLufs": -18,
+    "truePeakDb": -1.5,
+    "sampleRate": 24000,
+    "bitrate": "96k"
+  },
+  "clips": {
+    "sample": {
+      "text": "天黑，请闭眼。",
+      "sha256": "1d87ad96fb50ca31d31aec4662885d4105cd519fa7248914ad02dec067022132",
+      "bytes": 31724,
+      "durationSeconds": 2.56,
+      "sourceSampleRate": 24000,
+      "seed": 2026146801,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 像在安静的房间里用自然的中低音给身旁的人读一条普通通知，保持正常说话的音量，匀速连贯，句尾轻轻落下。",
+      "generationSeconds": 4.39
+    },
+    "roles_dealt": {
+      "text": "身份已发放，请查看身份。",
+      "sha256": "f9daaf584638128f8f15914e9898ed1ccf214ce187460b1ca9a65b01b1d9ccbd",
+      "bytes": 39500,
+      "durationSeconds": 3.2,
+      "sourceSampleRate": 24000,
+      "seed": 2026146802,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 像在安静的房间里用自然的中低音给身旁的人读一条普通通知，保持正常说话的音量，匀速连贯，句尾轻轻落下。",
+      "generationSeconds": 1.11
+    },
+    "night_start": {
+      "text": "天黑了，所有玩家请闭眼。",
+      "sha256": "51488261d9a15db27462dccbe033b9d2d38b365071696bf1fabea208d3485c37",
+      "bytes": 46988,
+      "durationSeconds": 3.84,
+      "sourceSampleRate": 24000,
+      "seed": 2026100803,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 32.49
+    },
+    "guard_open": {
+      "text": "守卫请睁眼。",
+      "sha256": "7a4ea06df4a6c662fa48ba356308ed1c64ed9473184bdc7794a497647f9160a0",
+      "bytes": 25964,
+      "durationSeconds": 2.08,
+      "sourceSampleRate": 24000,
+      "seed": 2026100804,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.85
+    },
+    "guard_close": {
+      "text": "守卫请闭眼。",
+      "sha256": "66921773e42d8c7a18cc91f4ad0432fcaaa3f355cc65e346bed102359f72c372",
+      "bytes": 19340,
+      "durationSeconds": 1.52,
+      "sourceSampleRate": 24000,
+      "seed": 2026100805,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 11.97
+    },
+    "werewolf_open": {
+      "text": "狼人请睁眼。",
+      "sha256": "131d7f5901150f46c667c6f08fbc06f94efc741b133ea66898dd19bfeccd8f63",
+      "bytes": 20204,
+      "durationSeconds": 1.6,
+      "sourceSampleRate": 24000,
+      "seed": 2026100807,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.49
+    },
+    "werewolf_action": {
+      "text": "请选择击杀目标。",
+      "sha256": "c38d3301237a930d05fd0b6ade22bb2713e79410b1c883b47a05b1c7829cd711",
+      "bytes": 32012,
+      "durationSeconds": 2.581,
+      "sourceSampleRate": 24000,
+      "seed": 2026166808,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 以温和平实的普通话男声清楚地念出这行文字。自然连贯，音高稳定，句尾收住。",
+      "generationSeconds": 0.52,
+      "postProcessing": {
+        "method": "FFmpeg atempo",
+        "tempo": 0.8652291105121294,
+        "preservesPitch": true
+      }
+    },
+    "werewolf_close": {
+      "text": "狼人请闭眼。",
+      "sha256": "b38b1dfa4262922079ea062f8d5f1ea89790bc6ef716d27e88a6ce3a58f863c0",
+      "bytes": 20204,
+      "durationSeconds": 1.6,
+      "sourceSampleRate": 24000,
+      "seed": 2026100807,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 17.48
+    },
+    "witch_open": {
+      "text": "女巫请睁眼。",
+      "sha256": "30c8e6d0aa596673e9282a52de72753f37cdd5a83fbce83ed529c04a4a97a240",
+      "bytes": 23084,
+      "durationSeconds": 1.84,
+      "sourceSampleRate": 24000,
+      "seed": 2026153810,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.68
+    },
+    "witch_close": {
+      "text": "女巫请闭眼。",
+      "sha256": "c09354efbc68c639fc2a9bdbdee31252f4dfec90d54340e73ed909395620d220",
+      "bytes": 23084,
+      "durationSeconds": 1.84,
+      "sourceSampleRate": 24000,
+      "seed": 2026100809,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 12.46
+    },
+    "seer_open": {
+      "text": "预言家请睁眼。",
+      "sha256": "9459d85a1fc992a07a4bb44d6aaaa9e1bc0e3269baadd95da22b0ef7441ee5b4",
+      "bytes": 26828,
+      "durationSeconds": 2.16,
+      "sourceSampleRate": 24000,
+      "seed": 2026201813,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.54
+    },
+    "seer_action": {
+      "text": "请选择查验目标。",
+      "sha256": "5a769824b529af8bfd8c097d92584a555d64dc9d1da7fc15f6925a0e114402cc",
+      "bytes": 32876,
+      "durationSeconds": 2.66025,
+      "sourceSampleRate": 24000,
+      "seed": 2026100814,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.71,
+      "postProcessing": {
+        "method": "FFmpeg atempo",
+        "tempo": 0.7196765498652291,
+        "preservesPitch": true
+      }
+    },
+    "seer_close": {
+      "text": "预言家请闭眼。",
+      "sha256": "8af2f3f1488d2049840801370f51c35587cf8b94f7cfbfeedaeb6956d068b696",
+      "bytes": 30860,
+      "durationSeconds": 2.48,
+      "sourceSampleRate": 24000,
+      "seed": 2026153815,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.64
+    },
+    "dawn": {
+      "text": "天亮了，所有玩家请睁眼。",
+      "sha256": "3ab4d044a89ac337ec9a269091564ab34457b57880961506510ac3058aad3858",
+      "bytes": 51020,
+      "durationSeconds": 4.16,
+      "sourceSampleRate": 24000,
+      "seed": 2026153816,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.99
+    },
+    "sheriff_hands": {
+      "text": "请保持闭眼。竞选警长的玩家请举手。",
+      "sha256": "bd5a6c12e8bc49d629d1ce3c9c684c7d7d99bdb3ce4a1afea36962d1256c7c7a",
+      "bytes": 63404,
+      "durationSeconds": 5.2,
+      "sourceSampleRate": 24000,
+      "seed": 2026103817,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 警长是警察长官的职务名称。警长中的长必须读 zhǎng，第三声，与长官、班长、队长的长同音，不读 cháng。请自然播报原文，不要读出拼音或解释。",
+      "generationSeconds": 7.88
+    },
+    "sheriff_speech": {
+      "text": "所有玩家请睁眼。竞选玩家请依次发言，随后进行警长投票。",
+      "sha256": "2804f683810ae599c4fc7249a95997a65e1a56b260b8134879b11713b8527095",
+      "bytes": 101708,
+      "durationSeconds": 8.4,
+      "sourceSampleRate": 24000,
+      "seed": 2026103818,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 警长是警察长官的职务名称。警长中的长必须读 zhǎng，第三声，与长官、班长、队长的长同音，不读 cháng。请自然播报原文，不要读出拼音或解释。",
+      "generationSeconds": 11.65
+    },
+    "first_result": {
+      "text": "现在公布昨夜结果。",
+      "sha256": "63fe9ab2c55a472a1935938321e1b24b1ab8310d614d39706b5fb5916404c972",
+      "bytes": 26828,
+      "durationSeconds": 2.16,
+      "sourceSampleRate": 24000,
+      "seed": 2026100819,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 5.99
+    },
+    "no_death": {
+      "text": "昨夜是平安夜。",
+      "sha256": "ebb9c87402849e9500f92129e7b02b52c406a7c0b11131ad9a08f349211d408c",
+      "bytes": 27980,
+      "durationSeconds": 2.24,
+      "sourceSampleRate": 24000,
+      "seed": 2026146820,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 像在安静的房间里用自然的中低音给身旁的人读一条普通通知，保持正常说话的音量，匀速连贯，句尾轻轻落下。",
+      "generationSeconds": 0.53
+    },
+    "death_list": {
+      "text": "昨夜出局的玩家是：",
+      "sha256": "15c119a486e745bbe343b03b8fd9fd83aabc55be9b3e169732e8be3a8c9ed28e",
+      "bytes": 33740,
+      "durationSeconds": 2.72,
+      "sourceSampleRate": 24000,
+      "seed": 2026186821,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 清晰冷静的中性男声，像日常播报车次一样轻松自然，语速适中，保持正常发声。",
+      "generationSeconds": 0.63
+    },
+    "hunter_identity": {
+      "text": "身份为猎人。",
+      "sha256": "fd75bcca986ce885391ced49181ef3c5f4b06bc8e2f9256bd74eced705bea839",
+      "bytes": 20204,
+      "durationSeconds": 1.6,
+      "sourceSampleRate": 24000,
+      "seed": 2026100815,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.83
+    },
+    "hunter_open": {
+      "text": "请猎人行动。",
+      "sha256": "d5d165fdd0f524df802eda048572724e9d4b2278d17b38d069ab5d1369855e23",
+      "bytes": 20204,
+      "durationSeconds": 1.6,
+      "sourceSampleRate": 24000,
+      "seed": 2026100820,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.47
+    },
+    "hunter_action": {
+      "text": "请选择开枪目标。",
+      "sha256": "29a8a97a90964210b54cbef8a8a9e5718f6cf07b298a8ef9b4cce63498ddb664",
+      "bytes": 32012,
+      "durationSeconds": 2.5817083333333333,
+      "sourceSampleRate": 24000,
+      "seed": 2026100821,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.94,
+      "postProcessing": {
+        "method": "FFmpeg atempo",
+        "tempo": 0.9582210242587601,
+        "preservesPitch": true
+      }
+    },
+    "hunter_shot": {
+      "text": "猎人开枪，出局的玩家是：",
+      "sha256": "f30c7749178318ef24dde30dfb89a61a6643c3a890eb615b0aa7a2b1899b12f6",
+      "bytes": 41228,
+      "durationSeconds": 3.36,
+      "sourceSampleRate": 24000,
+      "seed": 2026100817,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 5.78
+    },
+    "hunter_pass": {
+      "text": "猎人选择放弃开枪。",
+      "sha256": "32da8f0a6a5d1acd345885f0212372d2006c183e0ee78f31e28faa18a18a2a49",
+      "bytes": 36620,
+      "durationSeconds": 2.96,
+      "sourceSampleRate": 24000,
+      "seed": 2026100818,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 5
+    },
+    "day": {
+      "text": "进入白天，请讨论并投票。",
+      "sha256": "1444b146f357de34ee36ea1d7b999abd88e563133e3d665abdceb103edf21552",
+      "bytes": 46988,
+      "durationSeconds": 3.84,
+      "sourceSampleRate": 24000,
+      "seed": 2026100824,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 3.2
+    },
+    "vote_list": {
+      "text": "本轮白天投票，出局的玩家是：",
+      "sha256": "93d4063c9b9d24a19b5590bd9966771ad8a4b0d7e5b016e65c8bdbfe0f6ca30b",
+      "bytes": 38348,
+      "durationSeconds": 3.12,
+      "sourceSampleRate": 24000,
+      "seed": 2026100820,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 5.5
+    },
+    "vote_none": {
+      "text": "本轮白天投票，无人出局。",
+      "sha256": "e7fdf85cf4e5c2b0113ffa08920b8e1c3f4e6595855c8ac35781a803a2a45786",
+      "bytes": 45260,
+      "durationSeconds": 3.68,
+      "sourceSampleRate": 24000,
+      "seed": 2026100821,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 5.18
+    },
+    "good_win": {
+      "text": "游戏结束，好人阵营获胜。",
+      "sha256": "fdbfe4997176a3c619255e65a24467abaca39b63c61612bcefb4921a60c99a31",
+      "bytes": 49004,
+      "durationSeconds": 4,
+      "sourceSampleRate": 24000,
+      "seed": 2026100822,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 5.94
+    },
+    "wolf_win": {
+      "text": "游戏结束，狼人阵营获胜。",
+      "sha256": "9046290977ce320dcdbba8656093fc347d1d84b91db8597afd0ddcd31dafdd5d",
+      "bytes": 49868,
+      "durationSeconds": 4.08,
+      "sourceSampleRate": 24000,
+      "seed": 2026100823,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 7.58
+    },
+    "draw": {
+      "text": "游戏结束，双方全部出局，本局平局。",
+      "sha256": "63a253a9762e34338e7de06d83b81019daa18bc14a179aa1cfdb51ce004e5272",
+      "bytes": 80684,
+      "durationSeconds": 6.64,
+      "sourceSampleRate": 24000,
+      "seed": 2026100824,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 10.7
+    },
+    "abort": {
+      "text": "本局已经中止，没有胜负结果。",
+      "sha256": "6a0253339842ce6f49f0fc934f031ec55a04a4ee195e86cac6ba31176aaaa311",
+      "bytes": 52748,
+      "durationSeconds": 4.32,
+      "sourceSampleRate": 24000,
+      "seed": 2026100825,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 8.42
+    },
+    "pause": {
+      "text": "对局已暂停，请保持当前状态。",
+      "sha256": "c037b415f04ef4fd9f242304ca80107b5d268572348f3386c7f340ef0d17a3b5",
+      "bytes": 46124,
+      "durationSeconds": 3.76,
+      "sourceSampleRate": 24000,
+      "seed": 2026146834,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 像在安静的房间里用自然的中低音给身旁的人读一条普通通知，保持正常说话的音量，匀速连贯，句尾轻轻落下。",
+      "generationSeconds": 0.9
+    },
+    "resume": {
+      "text": "对局继续，请按当前窗口完成操作。",
+      "sha256": "3599c474bfedb02c80dc5c2aa08e01c8151f1b1f85d589c40896342b57522db0",
+      "bytes": 56780,
+      "durationSeconds": 4.64,
+      "sourceSampleRate": 24000,
+      "seed": 2026186835,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 清晰冷静的中性男声，像日常播报车次一样轻松自然，语速适中，保持正常发声。",
+      "generationSeconds": 1.04
+    },
+    "new_lobby": {
+      "text": "请重新准备。",
+      "sha256": "768a0d924cc7ea8f9bc64c4989c19d6f0dcebb85922ea25d08929fb89d7de8f9",
+      "bytes": 23948,
+      "durationSeconds": 1.92,
+      "sourceSampleRate": 24000,
+      "seed": 2026166836,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 以温和平实的普通话男声清楚地念出这行文字。自然连贯，音高稳定，句尾收住。",
+      "generationSeconds": 0.48
+    },
+    "seat_1": {
+      "text": "一号玩家。",
+      "sha256": "a3d1301459e7fb9c7f094ece9e4adaa36561f267733be2a0b0cf35abb04d7689",
+      "bytes": 18188,
+      "durationSeconds": 1.44,
+      "sourceSampleRate": 24000,
+      "seed": 2026186837,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 清晰冷静的中性男声，像日常播报车次一样轻松自然，语速适中，保持正常发声。",
+      "generationSeconds": 0.37
+    },
+    "seat_2": {
+      "text": "二号玩家。",
+      "sha256": "56d9387c8b36e0508b59b790b975a92cbaef89cddcea014f6dd8888bc25cc798",
+      "bytes": 17324,
+      "durationSeconds": 1.36,
+      "sourceSampleRate": 24000,
+      "seed": 2026100830,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.42
+    },
+    "seat_3": {
+      "text": "三号玩家。",
+      "sha256": "31a138014a7a62e223a919fb23cf23bf905df3df7821bd9408067cb1dbb4229f",
+      "bytes": 16460,
+      "durationSeconds": 1.28,
+      "sourceSampleRate": 24000,
+      "seed": 2026197839,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 平稳自然的普通话，发音清晰，保持中低音量。预言家的预读 yù，清晰地读出每个字。",
+      "generationSeconds": 0.32
+    },
+    "seat_4": {
+      "text": "四号玩家。",
+      "sha256": "aebfd941bd9ebb45ee2ec8ae86291d1ed3d45cd823a24ed09b0d576ffef78e80",
+      "bytes": 19340,
+      "durationSeconds": 1.52,
+      "sourceSampleRate": 24000,
+      "seed": 2026100832,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.51
+    },
+    "seat_5": {
+      "text": "五号玩家。",
+      "sha256": "324c778d0f125c8f92a913f01b93fe0e204b35c2b01861e293f5a64ce35acf72",
+      "bytes": 18188,
+      "durationSeconds": 1.44,
+      "sourceSampleRate": 24000,
+      "seed": 2026100833,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.36
+    },
+    "seat_6": {
+      "text": "六号玩家。",
+      "sha256": "7442289361b9b675f8f615966b9cb4d5ae3b83606c81e00201fc51e86a382834",
+      "bytes": 22220,
+      "durationSeconds": 1.76,
+      "sourceSampleRate": 24000,
+      "seed": 2026153842,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.42
+    },
+    "seat_7": {
+      "text": "七号玩家。",
+      "sha256": "e56de2b9aa0b3ca8f3e9dc32c7bfe8683f433e29a7f9d39f4f0f1ad14dfa5c80",
+      "bytes": 20204,
+      "durationSeconds": 1.6,
+      "sourceSampleRate": 24000,
+      "seed": 2026201843,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.38
+    },
+    "seat_8": {
+      "text": "八号玩家。",
+      "sha256": "300aa4b2a1ac31eec43b23034d892c2a27ec46420783bfef8d8dd0d4298513dd",
+      "bytes": 18188,
+      "durationSeconds": 1.44,
+      "sourceSampleRate": 24000,
+      "seed": 2026153844,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.35
+    },
+    "seat_9": {
+      "text": "九号玩家。",
+      "sha256": "74a783547fb248010f544a37113b308b64bd3fee7a57406288d3c09a177ae7e1",
+      "bytes": 16460,
+      "durationSeconds": 1.28,
+      "sourceSampleRate": 24000,
+      "seed": 2026100837,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.94
+    },
+    "seat_10": {
+      "text": "十号玩家。",
+      "sha256": "ec446edb0243dc8ac340372226adb08ec504ed95009a1ab6470a4a26685543d7",
+      "bytes": 17324,
+      "durationSeconds": 1.36,
+      "sourceSampleRate": 24000,
+      "seed": 2026100838,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 1.37
+    },
+    "seat_11": {
+      "text": "十一号玩家。",
+      "sha256": "768b845e47a957cac22a35815f3811d6b9e6046f2e5da33f3b49faee069a18d0",
+      "bytes": 23948,
+      "durationSeconds": 1.92,
+      "sourceSampleRate": 24000,
+      "seed": 2026100839,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 2.31
+    },
+    "seat_12": {
+      "text": "十二号玩家。",
+      "sha256": "aa8345d7bbac0754c92a068e4ac0ac2154abbd03781b8ff49877683fb0301dd2",
+      "bytes": 21068,
+      "durationSeconds": 1.68,
+      "sourceSampleRate": 24000,
+      "seed": 2026166848,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 以温和平实的普通话男声清楚地念出这行文字。自然连贯，音高稳定，句尾收住。",
+      "generationSeconds": 0.41
+    },
+    "guard_action": {
+      "text": "请选择守护目标。",
+      "sha256": "42bdbdff1c270349b124b892d9ac84aa8a6c939e622fde9416355357e568e1ed",
+      "bytes": 32300,
+      "durationSeconds": 2.608375,
+      "sourceSampleRate": 24000,
+      "seed": 2026102805,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "generationSeconds": 3.27,
+      "postProcessing": {
+        "method": "FFmpeg atempo",
+        "tempo": 0.853099730458221,
+        "preservesPitch": true
+      }
+    },
+    "witch_action": {
+      "text": "请选择药剂。",
+      "sha256": "97354191688d9953b4443521a16e42f6db95d069d7b8c25ef10cef328f2ea4d4",
+      "bytes": 23948,
+      "durationSeconds": 1.8979583333333334,
+      "sourceSampleRate": 24000,
+      "seed": 2026153811,
+      "generation": {
+        "temperature": 0.7,
+        "maxTokens": 512,
+        "topK": 50,
+        "topP": 1,
+        "repetitionPenalty": 1.05
+      },
+      "instruction": "清晰平直的普通话播报，语速正常，停顿简短，音量均匀，不夸张，不渲染情绪。 标准普通话，成年男声，地铁到站提示音，正常音量，平稳简洁，连读整句，语调平淡。",
+      "generationSeconds": 0.5,
+      "postProcessing": {
+        "method": "FFmpeg atempo",
+        "tempo": 1.0924528301886793,
+        "preservesPitch": true
+      }
+    }
+  },
+  "paceNormalization": {
+    "sourceBank": "host-zh-v7",
+    "method": "spoken-span reference median",
+    "referenceClipIds": [
+      "guard_open",
+      "guard_close",
+      "werewolf_open",
+      "werewolf_close",
+      "witch_open",
+      "witch_close",
+      "seer_open",
+      "seer_close",
+      "night_start",
+      "dawn",
+      "day",
+      "sheriff_hands",
+      "sheriff_speech"
+    ],
+    "targetCharactersPerSecond": 2.830188679245283,
+    "preservesPitch": true,
+    "actions": {
+      "guard_action": {
+        "sourceSha256": "9367edfc6ba25869504dac15b4e33432b9bc5f688d478c8b838d8da40115b1c0",
+        "tempo": 0.853099730458221,
+        "before": {
+          "durationSeconds": 2.24,
+          "spokenSpanSeconds": 2.11,
+          "charactersPerSecond": 3.3175355450236967
+        },
+        "after": {
+          "durationSeconds": 2.608375,
+          "spokenSpanSeconds": 2.48,
+          "charactersPerSecond": 2.8225806451612905
+        }
+      },
+      "werewolf_action": {
+        "sourceSha256": "971c209370dfeb38cb43b8f0bbbfa467e38ab5ebb1e31b633d9e9d8c53806b46",
+        "tempo": 0.8652291105121294,
+        "before": {
+          "durationSeconds": 2.24,
+          "spokenSpanSeconds": 2.14,
+          "charactersPerSecond": 3.2710280373831773
+        },
+        "after": {
+          "durationSeconds": 2.581,
+          "spokenSpanSeconds": 2.48,
+          "charactersPerSecond": 2.8225806451612905
+        },
+        "source": "new synthesis"
+      },
+      "witch_action": {
+        "sourceSha256": "dc91a351e642a513d52b4f02230461f2473e5b6c33f422638bdffaa2450de8bc",
+        "tempo": 1.0924528301886793,
+        "before": {
+          "durationSeconds": 2.08,
+          "spokenSpanSeconds": 1.93,
+          "charactersPerSecond": 2.5906735751295336
+        },
+        "after": {
+          "durationSeconds": 1.8979583333333334,
+          "spokenSpanSeconds": 1.79,
+          "charactersPerSecond": 2.793296089385475
+        },
+        "source": "new synthesis"
+      },
+      "seer_action": {
+        "sourceSha256": "362a854dcb82da4e4a0495f80a95b3cda3a48947c74d4deb0ff96ad68103720c",
+        "tempo": 0.7196765498652291,
+        "before": {
+          "durationSeconds": 1.92,
+          "spokenSpanSeconds": 1.78,
+          "charactersPerSecond": 3.932584269662921
+        },
+        "after": {
+          "durationSeconds": 2.66025,
+          "spokenSpanSeconds": 2.45,
+          "charactersPerSecond": 2.8571428571428568
+        }
+      },
+      "hunter_action": {
+        "sourceSha256": "3c477037f87cf2a509029f752c16344fe54f537a74c2ba54f4df3d1a7dfa4691",
+        "tempo": 0.9582210242587601,
+        "before": {
+          "durationSeconds": 2.48,
+          "spokenSpanSeconds": 2.37,
+          "charactersPerSecond": 2.9535864978902953
+        },
+        "after": {
+          "durationSeconds": 2.5817083333333333,
+          "spokenSpanSeconds": 2.48,
+          "charactersPerSecond": 2.8225806451612905
+        }
+      }
+    },
+    "replacementPrompts": [
+      "witch_action",
+      "werewolf_action"
+    ]
+  },
+  "rates": {
+    "1.5": {
+      "sample": {
+        "text": "天黑，请闭眼。",
+        "sha256": "3195544fd75672f6d33ba90323dae8f040ca562ff743cc9976b3517fda45ecc3",
+        "bytes": 21644,
+        "durationSeconds": 1.713875
+      },
+      "roles_dealt": {
+        "text": "身份已发放，请查看身份。",
+        "sha256": "25823f68fb7388dc1ea29f80234c13e24ff29f3a42037049d7795f361b8cb060",
+        "bytes": 26828,
+        "durationSeconds": 2.140375
+      },
+      "night_start": {
+        "text": "天黑了，所有玩家请闭眼。",
+        "sha256": "9eac7a1ef35b07476c2d792aa7854cdc449b58741a1646ea3d372c3fad46d0f4",
+        "bytes": 31724,
+        "durationSeconds": 2.5492916666666665
+      },
+      "guard_open": {
+        "text": "守卫请睁眼。",
+        "sha256": "39429c81e87efe6be38b763fde03dfe4bc1c902fae0b6ebac81feaa5723fc03e",
+        "bytes": 17612,
+        "durationSeconds": 1.3840416666666666
+      },
+      "guard_close": {
+        "text": "守卫请闭眼。",
+        "sha256": "d4c2fa0facceb38dc862d1ba970315bee25e68e4722604316b737fdec86d983a",
+        "bytes": 13292,
+        "durationSeconds": 1.01025
+      },
+      "werewolf_open": {
+        "text": "狼人请睁眼。",
+        "sha256": "0ccabefeee68485f8e925e7cdbb9d0efbcd7418631326a99679372880fdf7579",
+        "bytes": 14156,
+        "durationSeconds": 1.0821666666666667
+      },
+      "werewolf_action": {
+        "text": "请选择击杀目标。",
+        "sha256": "5f4bf97536221954f01702481eb3550daecc2b6fa9723dc343789ed43bf178d6",
+        "bytes": 21644,
+        "durationSeconds": 1.7110416666666666
+      },
+      "werewolf_close": {
+        "text": "狼人请闭眼。",
+        "sha256": "36f62eda0ccc64bf8feb1d17d2ca7ed8957b2853347b371b8d6618332ef34620",
+        "bytes": 13868,
+        "durationSeconds": 1.0666666666666667
+      },
+      "witch_open": {
+        "text": "女巫请睁眼。",
+        "sha256": "2fb79e0759829047a32f6f060be604031555411ea2d1bf631d97129963062ced",
+        "bytes": 15884,
+        "durationSeconds": 1.2342916666666666
+      },
+      "witch_close": {
+        "text": "女巫请闭眼。",
+        "sha256": "a7b7fe00153fbb35da0a84b4bc05282149d436b03aef631632c02c049531de70",
+        "bytes": 15884,
+        "durationSeconds": 1.2312916666666667
+      },
+      "seer_open": {
+        "text": "预言家请睁眼。",
+        "sha256": "4e587f685cb58c5f1ab5a31b2ca5d33fb92c05a5f3281c430cf7da79661488fe",
+        "bytes": 18476,
+        "durationSeconds": 1.4430833333333333
+      },
+      "seer_action": {
+        "text": "请选择查验目标。",
+        "sha256": "333e6dd63eb993f2faa19b0d59c38e20de57f2043aba627ba48db403da94bb1e",
+        "bytes": 22220,
+        "durationSeconds": 1.7709166666666667
+      },
+      "seer_close": {
+        "text": "预言家请闭眼。",
+        "sha256": "34041da63115c8b39304d47676e54d390cb2387688263c490d602a12d7f3a0c8",
+        "bytes": 21068,
+        "durationSeconds": 1.6579583333333334
+      },
+      "dawn": {
+        "text": "天亮了，所有玩家请睁眼。",
+        "sha256": "787408d7a707a8826a52a154df4cc0255108a5b8896f17df7d4681c33df233d7",
+        "bytes": 34316,
+        "durationSeconds": 2.7799583333333335
+      },
+      "sheriff_hands": {
+        "text": "请保持闭眼。竞选警长的玩家请举手。",
+        "sha256": "4975b4d7d8d76e1287959a630280700096f2f119aba639672a85b3700b1daa46",
+        "bytes": 42668,
+        "durationSeconds": 3.4673333333333334
+      },
+      "sheriff_speech": {
+        "text": "所有玩家请睁眼。竞选玩家请依次发言，随后进行警长投票。",
+        "sha256": "0cd099ec0fb61a5591be662f2ad89cf162b4e46c4653fb18756aee134686bb46",
+        "bytes": 68300,
+        "durationSeconds": 5.5975
+      },
+      "first_result": {
+        "text": "现在公布昨夜结果。",
+        "sha256": "b192720a2bd225f71611fca31d89562b38d55e1fd8369bd41dcf8769a5716e7b",
+        "bytes": 18476,
+        "durationSeconds": 1.4419583333333332
+      },
+      "no_death": {
+        "text": "昨夜是平安夜。",
+        "sha256": "5066a73c7f6b5e29ef8fb69c2ee0219a296184b4eb0cbcbf41397526f84d9479",
+        "bytes": 19052,
+        "durationSeconds": 1.4954166666666666
+      },
+      "death_list": {
+        "text": "昨夜出局的玩家是：",
+        "sha256": "f97c482f42ae476b042c4cf7fc73ba1648a726ec957e0b308952da8b46315e3e",
+        "bytes": 22796,
+        "durationSeconds": 1.8133333333333332
+      },
+      "hunter_identity": {
+        "text": "身份为猎人。",
+        "sha256": "0591493646e26feae738f6705149d6a4db900ee34fd049d66df10231b4eae04d",
+        "bytes": 13868,
+        "durationSeconds": 1.0739583333333333
+      },
+      "hunter_open": {
+        "text": "请猎人行动。",
+        "sha256": "8ca50a4da2760f4a21731f536f2b0c74a8cc62ead5d18befb402d07a8d681bf4",
+        "bytes": 13868,
+        "durationSeconds": 1.0683333333333334
+      },
+      "hunter_action": {
+        "text": "请选择开枪目标。",
+        "sha256": "2bdb8c75aacd6852a07f39e236571ec670518742e9c5e2a5806b0e9e3c7fc29e",
+        "bytes": 21644,
+        "durationSeconds": 1.7150416666666666
+      },
+      "hunter_shot": {
+        "text": "猎人开枪，出局的玩家是：",
+        "sha256": "e9e1eba4e296fd3b4b1f0bde775d1e9ce48f09d9152afac8769a2474f47d5e93",
+        "bytes": 27980,
+        "durationSeconds": 2.2339583333333333
+      },
+      "hunter_pass": {
+        "text": "猎人选择放弃开枪。",
+        "sha256": "f62f66fed0684e68b5f9eb08850935f45ff6c0dbbc7cd1d7c0556f4fef2da989",
+        "bytes": 24812,
+        "durationSeconds": 1.9753333333333334
+      },
+      "day": {
+        "text": "进入白天，请讨论并投票。",
+        "sha256": "63d80b811f462b8e59bd4ce0955fab9802d6f8032c01d0a02696bbde739d7b30",
+        "bytes": 31724,
+        "durationSeconds": 2.5617083333333333
+      },
+      "vote_list": {
+        "text": "本轮白天投票，出局的玩家是：",
+        "sha256": "3da187819e79c7bbb42e7de5d185cbaaa9e30bd158d8a70a8f20040d64ba9a7c",
+        "bytes": 25964,
+        "durationSeconds": 2.0875
+      },
+      "vote_none": {
+        "text": "本轮白天投票，无人出局。",
+        "sha256": "bcf9b1272afd6b9ce559d161974907489a30cbf203cc243477ecb4d65ba51ca0",
+        "bytes": 30284,
+        "durationSeconds": 2.4414166666666666
+      },
+      "good_win": {
+        "text": "游戏结束，好人阵营获胜。",
+        "sha256": "ec79eb091878b7a08dcfdfde0a21d8489946e1724373eecb6f8bf68b436f3cad",
+        "bytes": 33164,
+        "durationSeconds": 2.672875
+      },
+      "wolf_win": {
+        "text": "游戏结束，狼人阵营获胜。",
+        "sha256": "0fee38adf4c3c00b72602fa39a90041aa12714a3475f7e66801c9d7bc8afabcf",
+        "bytes": 33740,
+        "durationSeconds": 2.714583333333333
+      },
+      "draw": {
+        "text": "游戏结束，双方全部出局，本局平局。",
+        "sha256": "1924d1eb773b52f5e9a0228a0b7a41c6cf513024d9316299d8dfd3e382b10e17",
+        "bytes": 54188,
+        "durationSeconds": 4.434833333333334
+      },
+      "abort": {
+        "text": "本局已经中止，没有胜负结果。",
+        "sha256": "84f38447870852453670c755911571ce46f76996725119cc0ba0964b8d09d9eb",
+        "bytes": 35756,
+        "durationSeconds": 2.8819583333333334
+      },
+      "pause": {
+        "text": "对局已暂停，请保持当前状态。",
+        "sha256": "4aa77893bc7649ac74d8ed2613c6148d3d39171566e822c43c0bae7fc97cc4c1",
+        "bytes": 31148,
+        "durationSeconds": 2.5138333333333334
+      },
+      "resume": {
+        "text": "对局继续，请按当前窗口完成操作。",
+        "sha256": "4b3a8f20ff614c24453a0f8cf07582281a1fac0bb1b21485c9a00ef2224d5dd8",
+        "bytes": 38348,
+        "durationSeconds": 3.1069583333333335
+      },
+      "new_lobby": {
+        "text": "请重新准备。",
+        "sha256": "2e16aa37192e12342cf951e96d1c6b43a2850af7b4971641b51603024553e4c6",
+        "bytes": 16460,
+        "durationSeconds": 1.28
+      },
+      "seat_1": {
+        "text": "一号玩家。",
+        "sha256": "f7d1841d1a4b74aef716045ea3cbb6776f49a7c0f482a5da55f08201e145a18f",
+        "bytes": 12428,
+        "durationSeconds": 0.9599166666666666
+      },
+      "seat_2": {
+        "text": "二号玩家。",
+        "sha256": "e3a3d6ee6ad469c223fe66b230516f41e1c9b7ae779dacfd95690a74fdb39291",
+        "bytes": 11852,
+        "durationSeconds": 0.9009166666666667
+      },
+      "seat_3": {
+        "text": "三号玩家。",
+        "sha256": "82fe7e4ae314102bca23495d0f77a76c30e77761b72c9ec8d0dc50633291fcdf",
+        "bytes": 11276,
+        "durationSeconds": 0.8474583333333333
+      },
+      "seat_4": {
+        "text": "四号玩家。",
+        "sha256": "7b52e6d580c556c78a1d6a5108820f8f2c9f3e21aa2a0a2de93008246f33f5ee",
+        "bytes": 13004,
+        "durationSeconds": 1.0049583333333334
+      },
+      "seat_5": {
+        "text": "五号玩家。",
+        "sha256": "84a3300385ec61a6ad224fa2a22f0db6ade90c943535aadfe4f73eac99edf382",
+        "bytes": 12428,
+        "durationSeconds": 0.9550833333333333
+      },
+      "seat_6": {
+        "text": "六号玩家。",
+        "sha256": "35b752ef26b47e1a05561c8fe2c3b0be59b2ab57f3a0eb6a434486b9ebccad00",
+        "bytes": 15020,
+        "durationSeconds": 1.1729166666666666
+      },
+      "seat_7": {
+        "text": "七号玩家。",
+        "sha256": "ec447d8b5b0cf4d3325013807bab21a6bbbb54d1363be0b49ca56dfd23e3b463",
+        "bytes": 13868,
+        "durationSeconds": 1.0652916666666667
+      },
+      "seat_8": {
+        "text": "八号玩家。",
+        "sha256": "08efd1129df59962df89b62d5aacb9ccfebd37c60b7b270a59b0366ac9b50382",
+        "bytes": 12716,
+        "durationSeconds": 0.9664583333333333
+      },
+      "seat_9": {
+        "text": "九号玩家。",
+        "sha256": "c3c9c904db097aa6e8469cc789701f64906cb600c0953caa1e6c33f285b1d3ff",
+        "bytes": 11276,
+        "durationSeconds": 0.8533333333333334
+      },
+      "seat_10": {
+        "text": "十号玩家。",
+        "sha256": "4574eef0c87e9e5d9cc1df799db26e4ccb9ed0390a0011616f55f99734885a0e",
+        "bytes": 12140,
+        "durationSeconds": 0.9139583333333333
+      },
+      "seat_11": {
+        "text": "十一号玩家。",
+        "sha256": "4696924d9137a142bb2a77a0a5f6818b11e250b46d3b39700ae4b04daee3d0eb",
+        "bytes": 16460,
+        "durationSeconds": 1.28
+      },
+      "seat_12": {
+        "text": "十二号玩家。",
+        "sha256": "0ac32ea6b875358bf420d87564aaa63db0445546716064f4290bece0fd9a9278",
+        "bytes": 14444,
+        "durationSeconds": 1.121125
+      },
+      "guard_action": {
+        "text": "请选择守护目标。",
+        "sha256": "2e025286e4d20e91de1f76f4c59ecfbb3e31ef21f01cf745d00225cdc67f6363",
+        "bytes": 21932,
+        "durationSeconds": 1.7398333333333333
+      },
+      "witch_action": {
+        "text": "请选择药剂。",
+        "sha256": "889000601bacbd03ea93bf894cbbaef539d20e6337a2a46923de561481cf9528",
+        "bytes": 16460,
+        "durationSeconds": 1.276875
+      }
+    },
+    "2": {
+      "sample": {
+        "text": "天黑，请闭眼。",
+        "sha256": "b13cabd0f1a5c3e0cf1d4b94005ff6383e99c47afc29ac65b080b61406c53a45",
+        "bytes": 16460,
+        "durationSeconds": 1.292125
+      },
+      "roles_dealt": {
+        "text": "身份已发放，请查看身份。",
+        "sha256": "78ece015c72b3ef4582e202a2f16d67663665a9289d137d7d23c2c3bc9530681",
+        "bytes": 20204,
+        "durationSeconds": 1.5985833333333332
+      },
+      "night_start": {
+        "text": "天黑了，所有玩家请闭眼。",
+        "sha256": "8897c1fafb3cdca76570546d87ff4be024965d78fa8ff5ca85edf2888465737b",
+        "bytes": 24236,
+        "durationSeconds": 1.9230833333333333
+      },
+      "guard_open": {
+        "text": "守卫请睁眼。",
+        "sha256": "473b9b64cdb10aabf1d75ce067b541e48c7b612d2ae87042f0b44bf771c9952c",
+        "bytes": 13580,
+        "durationSeconds": 1.03475
+      },
+      "guard_close": {
+        "text": "守卫请闭眼。",
+        "sha256": "1f79fbdec7dbc8eb9e345ba898b518e7ddf3e39e9c38d45d16e11fd162c52504",
+        "bytes": 10124,
+        "durationSeconds": 0.7573333333333333
+      },
+      "werewolf_open": {
+        "text": "狼人请睁眼。",
+        "sha256": "7e081761faa203bf65ef8c1f47ec410f2c436c86d604c0d597dc661d6adb1da1",
+        "bytes": 10700,
+        "durationSeconds": 0.794625
+      },
+      "werewolf_action": {
+        "text": "请选择击杀目标。",
+        "sha256": "774cecf274aafe8b0c7d1be0fafa8063cd1f27517b508ebe54a142678a04ff4e",
+        "bytes": 16460,
+        "durationSeconds": 1.28
+      },
+      "werewolf_close": {
+        "text": "狼人请闭眼。",
+        "sha256": "222a509e10430f273b58fd330c5c1df7a375c6f6f4247af8f272d682293e0ef5",
+        "bytes": 10412,
+        "durationSeconds": 0.7894166666666667
+      },
+      "witch_open": {
+        "text": "女巫请睁眼。",
+        "sha256": "ac5977388177c08e61b486ad5dd9bc74bd70edf728d5fbeb1a2462774c2f0638",
+        "bytes": 12140,
+        "durationSeconds": 0.9277083333333334
+      },
+      "witch_close": {
+        "text": "女巫请闭眼。",
+        "sha256": "1e60096f29cdab18be8faf60763e618a9e977624833a9beaa7c7cd068da5a388",
+        "bytes": 12140,
+        "durationSeconds": 0.918375
+      },
+      "seer_open": {
+        "text": "预言家请睁眼。",
+        "sha256": "4b09a60929a983ee8f7320cdb36b9f93b99afa07724b40f33e088be5bd7147b6",
+        "bytes": 13868,
+        "durationSeconds": 1.0666666666666667
+      },
+      "seer_action": {
+        "text": "请选择查验目标。",
+        "sha256": "de3a5e8c8efa420a68751608b52c5ed43529a2e505d4b564351f4e710b675d20",
+        "bytes": 17036,
+        "durationSeconds": 1.325375
+      },
+      "seer_close": {
+        "text": "预言家请闭眼。",
+        "sha256": "372adde221363bd0a1cb9910c744b83195aba016c4ab405f65fcd94a893f003e",
+        "bytes": 15884,
+        "durationSeconds": 1.248
+      },
+      "dawn": {
+        "text": "天亮了，所有玩家请睁眼。",
+        "sha256": "06a6ca59b1958e0d75e73fad2397c8e3503572409d5356074663c51c1ec0d4de",
+        "bytes": 25964,
+        "durationSeconds": 2.0740833333333333
+      },
+      "sheriff_hands": {
+        "text": "请保持闭眼。竞选警长的玩家请举手。",
+        "sha256": "1c93e77b88c9663c7fc84c73ca7b4e6e53d0c152bbf43bcca661807a86d701d6",
+        "bytes": 32300,
+        "durationSeconds": 2.6021666666666667
+      },
+      "sheriff_speech": {
+        "text": "所有玩家请睁眼。竞选玩家请依次发言，随后进行警长投票。",
+        "sha256": "1500e12e9b72a537c8b2660d18e60af654a23fb9d0d97ed72ae0560928aa6e5e",
+        "bytes": 51308,
+        "durationSeconds": 4.197291666666667
+      },
+      "first_result": {
+        "text": "现在公布昨夜结果。",
+        "sha256": "bc250cefb8c10a4d4e419d0ba7c21910c394710674c2af063beb99ff81c036bd",
+        "bytes": 13868,
+        "durationSeconds": 1.0787916666666666
+      },
+      "no_death": {
+        "text": "昨夜是平安夜。",
+        "sha256": "06bfbc25c8d6b5e57d41619ab29f032300b06b8b06779aed1d75587763ad62fd",
+        "bytes": 14444,
+        "durationSeconds": 1.1170416666666667
+      },
+      "death_list": {
+        "text": "昨夜出局的玩家是：",
+        "sha256": "6256114c29e72d321d2de8a2a27617d292d91489d7245ff4844b939e7239b4d9",
+        "bytes": 17324,
+        "durationSeconds": 1.3549166666666668
+      },
+      "hunter_identity": {
+        "text": "身份为猎人。",
+        "sha256": "d52a3f0d8b916873611e43b4a5e4e827217aa59eb38352c1eadaa7fed23c2e6f",
+        "bytes": 10700,
+        "durationSeconds": 0.7939583333333333
+      },
+      "hunter_open": {
+        "text": "请猎人行动。",
+        "sha256": "2c1def456d0c26ea68da60dda74462f0bed1c250a7892e97ffff4bee0b2a73b0",
+        "bytes": 10412,
+        "durationSeconds": 0.7893333333333333
+      },
+      "hunter_action": {
+        "text": "请选择开枪目标。",
+        "sha256": "25928c090ff5ac145897199db4146fe5480d2ab962bebfac68b93787f310f5e9",
+        "bytes": 16460,
+        "durationSeconds": 1.2817916666666667
+      },
+      "hunter_shot": {
+        "text": "猎人开枪，出局的玩家是：",
+        "sha256": "f8012a0f30a47cce9faf1912343d7cb15d1a2e428e4de5bb5f91e02adb9e3475",
+        "bytes": 21356,
+        "durationSeconds": 1.683875
+      },
+      "hunter_pass": {
+        "text": "猎人选择放弃开枪。",
+        "sha256": "ca2a8d6bdfbd62030076040eb8a51817ce5077ca2e09bf81885c7115f4beac24",
+        "bytes": 18764,
+        "durationSeconds": 1.4764583333333334
+      },
+      "day": {
+        "text": "进入白天，请讨论并投票。",
+        "sha256": "5061475de884d794528ea7e9d261ba8cb5b48ea87d94637870a70f66ff26126b",
+        "bytes": 23948,
+        "durationSeconds": 1.9198333333333333
+      },
+      "vote_list": {
+        "text": "本轮白天投票，出局的玩家是：",
+        "sha256": "a0f3f7b7d2977782984284e29d1f9190f2dc20749992a614643e330cee3bab73",
+        "bytes": 19916,
+        "durationSeconds": 1.563125
+      },
+      "vote_none": {
+        "text": "本轮白天投票，无人出局。",
+        "sha256": "9f70b1b3aa8c15d1db245525b53834b46c2b3e59dd43a72383de8efa11267e7a",
+        "bytes": 23084,
+        "durationSeconds": 1.8405
+      },
+      "good_win": {
+        "text": "游戏结束，好人阵营获胜。",
+        "sha256": "f91a0d5e5e57076f84abe95af7ca1487f7a75f79183f72165121256799f87c26",
+        "bytes": 25100,
+        "durationSeconds": 2.000958333333333
+      },
+      "wolf_win": {
+        "text": "游戏结束，狼人阵营获胜。",
+        "sha256": "320b07f12ccc9375e66f5e54a20843fadf7df6f904de2076ace962fe2cf40fa5",
+        "bytes": 25388,
+        "durationSeconds": 2.035833333333333
+      },
+      "draw": {
+        "text": "游戏结束，双方全部出局，本局平局。",
+        "sha256": "55b507a9aaef9d9dd28d33ad5efc8e7955ae9fdd427163fadbc5771760738d7d",
+        "bytes": 40940,
+        "durationSeconds": 3.3211666666666666
+      },
+      "abort": {
+        "text": "本局已经中止，没有胜负结果。",
+        "sha256": "5fdbd69d9f6f1fd7e3343266b0b1831077f5ae05e77a612c39de91eebe5943bf",
+        "bytes": 27116,
+        "durationSeconds": 2.167333333333333
+      },
+      "pause": {
+        "text": "对局已暂停，请保持当前状态。",
+        "sha256": "26c4d4c83889e4654403d4faec8472c1f7594eea47b86b69679fd88379dcd331",
+        "bytes": 23660,
+        "durationSeconds": 1.8888333333333334
+      },
+      "resume": {
+        "text": "对局继续，请按当前窗口完成操作。",
+        "sha256": "a1105a91704724bacd50a98b2af8bff877d2569a820258a73a0e9dea3f81a82c",
+        "bytes": 28844,
+        "durationSeconds": 2.3275
+      },
+      "new_lobby": {
+        "text": "请重新准备。",
+        "sha256": "671ce0b2839a9f344191b9cffe60748ffe8fe3eea4e04f0949e952429f334e8e",
+        "bytes": 12428,
+        "durationSeconds": 0.9490416666666667
+      },
+      "seat_1": {
+        "text": "一号玩家。",
+        "sha256": "e878303c18b6ee3167dc96e94d3e47668c9564d650d2b53d398f24d3ecf96cac",
+        "bytes": 9548,
+        "durationSeconds": 0.7080416666666667
+      },
+      "seat_2": {
+        "text": "二号玩家。",
+        "sha256": "d8575027a6b7da066e77bf53b5b5ffe6ee32407aeeeea68b71f3e7848729686a",
+        "bytes": 9260,
+        "durationSeconds": 0.6754166666666667
+      },
+      "seat_3": {
+        "text": "三号玩家。",
+        "sha256": "2e76ead16b3fce65fa7f214313bc095d04bbf2c7fb9fd24d191b95f7c07f31b0",
+        "bytes": 8684,
+        "durationSeconds": 0.644125
+      },
+      "seat_4": {
+        "text": "四号玩家。",
+        "sha256": "27636d2e0a0cf220c071a02a6acf7c18cce8c1555b44c3162b66faeda3cff99c",
+        "bytes": 10124,
+        "durationSeconds": 0.7560833333333333
+      },
+      "seat_5": {
+        "text": "五号玩家。",
+        "sha256": "6daf002db88802c4996a7058aa8816866c876f08585fbae886891de988147dff",
+        "bytes": 9548,
+        "durationSeconds": 0.7062083333333333
+      },
+      "seat_6": {
+        "text": "六号玩家。",
+        "sha256": "a8055987f2ca22899d9f52e852ca17797a343672b991e38086695a7eeb6f7c10",
+        "bytes": 11852,
+        "durationSeconds": 0.8899583333333333
+      },
+      "seat_7": {
+        "text": "七号玩家。",
+        "sha256": "05715486e79742adbc3b7e8f15b94b246aa180e5c8bf5abf1ba6cd9c25a1912d",
+        "bytes": 10412,
+        "durationSeconds": 0.7893333333333333
+      },
+      "seat_8": {
+        "text": "八号玩家。",
+        "sha256": "083354e94c1c8e971f380e2b87d1fa141c62cdbc269a4edd3a7af8318da1329d",
+        "bytes": 9836,
+        "durationSeconds": 0.7219583333333334
+      },
+      "seat_9": {
+        "text": "九号玩家。",
+        "sha256": "30f5081b4c8ef1c33bdbd259ab0f551ad94596c3e182b4e17adbd5f1924aff77",
+        "bytes": 8684,
+        "durationSeconds": 0.6434166666666666
+      },
+      "seat_10": {
+        "text": "十号玩家。",
+        "sha256": "0e98a7d00486e045d298b42a512b5dd0db4d36fd05a7095a25ee8827071c51c3",
+        "bytes": 9260,
+        "durationSeconds": 0.6790833333333334
+      },
+      "seat_11": {
+        "text": "十一号玩家。",
+        "sha256": "1d8a280edf568d146468e2771be915fa7a617c1f9191a1dc893a935a17aa95ee",
+        "bytes": 12716,
+        "durationSeconds": 0.9619583333333334
+      },
+      "seat_12": {
+        "text": "十二号玩家。",
+        "sha256": "8726047bf6c77ed475590907a575d38bc959628dbd3a3bc9bcf69ae4af325e51",
+        "bytes": 10988,
+        "durationSeconds": 0.8337083333333334
+      },
+      "guard_action": {
+        "text": "请选择守护目标。",
+        "sha256": "b0f938ea299342d2d5dc250f38c4a1a470b9bdd2adf1c48dab8776dd80d16533",
+        "bytes": 16748,
+        "durationSeconds": 1.3017916666666667
+      },
+      "witch_action": {
+        "text": "请选择药剂。",
+        "sha256": "662923db59f5693a90ee140b9593acd1e7134fb150f7d301f637483c51bbb5d9",
+        "bytes": 12428,
+        "durationSeconds": 0.9445416666666666
+      }
+    }
+  },
+  "timeStretch": {
+    "method": "FFmpeg atempo",
+    "preservesPitch": true,
+    "rates": [
+      1.5,
+      2
+    ],
+    "switchAt": "next clip boundary"
+  }
+}

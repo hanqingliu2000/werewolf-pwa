@@ -210,7 +210,7 @@ See the historical [prod1.0 security report](docs/security-prod1.0.md) for scope
 
 ## Artwork and Audio
 
-V8 contains 48 original-speed and 96 pitch-preserving speed variants. The app loads public static files: no runtime model and no live upload of game content. Fourteen WebP files cover entry, day, night, victories, potions, the cardback and six roles; fonts load locally.
+The development bank V9 contains 48 original-speed and 96 pitch-preserving speed variants. The app loads public static files: no runtime model and no live upload of game content. Fourteen WebP files cover entry, day, night, victories, potions, the cardback and six roles; fonts load locally.
 
 Manifests record text, provenance, and SHA-256. Published audio is immutable; changes require a new version, audition, fingerprints, and playback acceptance. See [asset policy](docs/05-narration-and-assets.md), [audio tools](scripts/README.md), and [artwork provenance](web/public/art/README.md).
 
