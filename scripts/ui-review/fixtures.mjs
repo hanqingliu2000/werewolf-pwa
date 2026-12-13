@@ -98,6 +98,7 @@ export function makeFixture(scene) {
 export function applyPreviewOperation(fixture, operation) {
   const { state, personal, host } = fixture; const op = operation ?? {};
   if (op.type === "ready") state.players[0].ready = !!op.ready;
+  else if (op.type === "avatar") state.players[0].avatar = op.avatar;
   else if (op.type === "rename") state.players[0].name = String(op.name ?? "").trim().slice(0, 48) || names[0];
   else if (["guard", "seer", "witch", "hunter"].includes(op.type)) {
     if (op.type === "seer" && !op.targetId) throw new Error("TARGET_REQUIRED");

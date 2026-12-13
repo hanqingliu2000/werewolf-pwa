@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation";
 import { useRoom } from "./use-room";
 import { useNarration } from "./use-narration";
 import { useWakeLock } from "./use-wake-lock";
-import { Brand, ConfigEditor, IconButton, Modal, NextButton, RuleList, SeatGrid, WindowCountdown } from "./components";
+import { AVATAR_COUNT } from "../avatars";
+import { Avatar, Brand, ConfigEditor, IconButton, Modal, NextButton, RuleList, SeatGrid, WindowCountdown } from "./components";
 import { HostControls } from "./host-controls";
 import { VoiceSpeedToggle } from "./voice-controls";
 import { PrivateTask } from "./private-task";
@@ -27,7 +28,7 @@ function Invitation({ roomId }: { roomId: string }) {
 export function RoomScreen({ roomId }: { roomId: string }) {
   const c = useRoom(roomId); const voice = useNarration(c); const router = useRouter(); const v = c.view;
   const wakeUnavailable = useWakeLock(!!v?.self.isHost && c.leader && voice.mode === "voice" && v.phase !== "end");
-  const [pane, setPane] = useState<"rules" | "invite" | "rename" | "config" | "history" | "roster" | null>(null);
+  const [pane, setPane] = useState<"rules" | "invite" | "avatar" | "rename" | "config" | "history" | "roster" | null>(null);
   const [name, setName] = useState(""); const [config, setConfig] = useState<RuleConfig>(preset(8));
   const [history, setHistory] = useState<{ gameId: string; winner: string | null; aborted: boolean }[]>([]);
   useEffect(() => { if (v) localStorage.setItem("ww:recent-room", roomId); }, [v, roomId]);
@@ -51,7 +52,7 @@ export function RoomScreen({ roomId }: { roomId: string }) {
     <div className="room-layout"><section className="room-main" data-discussion={discussion}>{v.phase === "lobby" ? <>
       {v.self.isHost && ready === capacity && c.leader && voice.ready && !v.narration.pending &&
         <NextButton className="button primary full-width quick-start" disabled={blocked} onClick={() => void c.send({ type: "start" })}>开始游戏</NextButton>}
-      <div className="lobby-actions" data-ready={isReady}><span className="ready-status" role="status">{own.seat} 号 · {isReady ? "已准备" : "未准备"}</span><NextButton busy={c.busy} disabled={blocked} onClick={() => void c.send({ type: "ready", ready: !isReady })}>{isReady ? "取消准备" : "准备好了"}</NextButton><IconButton icon={UserRoundPen} label="修改昵称" onClick={() => { setName(own.name); setPane("rename"); }} /></div>
+      <div className="lobby-actions" data-ready={isReady}><button className="edit-avatar" aria-label="更换头像" title="更换头像" onClick={() => setPane("avatar")}><Avatar number={own.avatar ?? own.seat} /></button><span className="ready-status" role="status">{own.seat} 号 · {isReady ? "已准备" : "未准备"}</span><NextButton busy={c.busy} disabled={blocked} onClick={() => void c.send({ type: "ready", ready: !isReady })}>{isReady ? "取消准备" : "准备好了"}</NextButton><IconButton icon={UserRoundPen} label="修改昵称" onClick={() => { setName(own.name); setPane("rename"); }} /></div>
       <div className="section-heading"><h2>席位</h2><span>已入座 {v.players.length}/{capacity} · 已准备 {ready}/{v.players.length}<IconButton icon={v.self.isHost ? UserMinus : Users} label={v.self.isHost ? "管理玩家" : "完整名单"} onClick={() => setPane("roster")} /></span></div>
       <progress className="ready-meter" aria-label="准备进度" max={capacity} value={ready} />
       <SeatGrid players={v.players} capacity={capacity} ownId={own.id} selected={own.id} mode="lobby" onSelect={(_, n) => { if (!blocked) void c.send({ type: "seat", seat: n }); }} />
@@ -80,8 +81,19 @@ export function RoomScreen({ roomId }: { roomId: string }) {
     <Modal open={c.revealed} title="本人私密视角" onClose={c.conceal} privatePanel>{c.revealed && <PrivateTask key={`${v.epochId}:${v.nightNo}:${v.nightRole ?? "hunter"}`} controller={c} />}</Modal>
     <Modal open={c.hostOpen} title="主持控制" onClose={c.closeHost}><HostControls key={`${v.phase}:${v.epochId}`} controller={c} voice={voice} /></Modal>
     <Modal open={pane === "invite"} title="邀请入席" onClose={() => setPane(null)}><Invitation roomId={roomId} /></Modal>
-    <Modal open={pane === "roster"} title="完整名单" onClose={() => setPane(null)}><ol className="full-roster">{v.players.map((p) => <li key={p.id}><strong>{p.seat} 号</strong><span>{p.name}{"alive" in p && <span className="muted"> · {p.alive ? "存活" : "已出局"}</span>}</span>{v.phase === "lobby" && v.self.isHost && p.id !== v.self.playerId && <IconButton icon={UserMinus} label={`移出${p.seat}号`} disabled={blocked} onClick={() => { if (window.confirm(`移出 ${p.seat} 号 ${p.name}？`)) void c.send({ type: "kick", playerId: p.id }); }} />}</li>)}</ol></Modal>
+    <Modal open={pane === "roster"} title="完整名单" onClose={() => setPane(null)}><ol className="full-roster">{v.players.map((p) => <li key={p.id}><Avatar number={p.avatar ?? p.seat} /><strong>{p.seat} 号</strong><span>{p.name}{"alive" in p && <span className="muted"> · {p.alive ? "存活" : "已出局"}</span>}</span>{v.phase === "lobby" && v.self.isHost && p.id !== v.self.playerId && <IconButton icon={UserMinus} label={`移出${p.seat}号`} disabled={blocked} onClick={() => { if (window.confirm(`移出 ${p.seat} 号 ${p.name}？`)) void c.send({ type: "kick", playerId: p.id }); }} />}</li>)}</ol></Modal>
     <Modal open={pane === "rules"} title="公开规则" onClose={() => setPane(null)}><RuleList config={v.config} /></Modal>
+    <Modal open={pane === "avatar" && v.phase === "lobby"} title="更换头像" onClose={() => setPane(null)}>
+      <div className="avatar-grid">{Array.from({ length: AVATAR_COUNT }, (_, i) => {
+        const avatar = i + 1;
+        const selected = avatar === (own.avatar ?? own.seat);
+        return <button key={avatar} aria-label={`头像 ${avatar}`} aria-pressed={selected} disabled={blocked}
+          onClick={async () => {
+            if (selected || await c.send({ type: "avatar", avatar })) setPane(null);
+          }}><Avatar number={avatar} /></button>;
+      })}</div>
+      {!!c.error && <p role="alert" className="error">{errorText(c.error)}</p>}
+    </Modal>
     <Modal open={pane === "rename"} title="修改昵称" onClose={() => setPane(null)}><form onSubmit={async (e) => { e.preventDefault(); if (await c.send({ type: "rename", name })) setPane(null); }}><label className="field">昵称<input disabled={c.busy || !!c.pending} value={name} maxLength={48} required onChange={(e) => setName(e.target.value)} /></label>{!!c.error && <p className="error">{errorText(c.error)}</p>}<NextButton type="submit" busy={c.busy}>{c.pending ? "重试原请求" : "保存昵称"}</NextButton></form></Modal>
     <Modal open={pane === "config"} title="本局配置" onClose={() => setPane(null)}><fieldset disabled={c.busy || !!c.pending}><ConfigEditor value={config} onChange={setConfig} /></fieldset>{!!c.error && <p className="error">{errorText(c.error)}</p>}<NextButton busy={c.busy} onClick={async () => { if (await c.send({ type: "configure", config })) setPane(null); }}>{c.pending ? "重试原请求" : "保存配置"}</NextButton></Modal>
     <Modal open={pane === "history"} title="参与过的对局" onClose={() => setPane(null)}>{history.length ? <div className="history-list">{history.map((g, i) => <Link key={g.gameId} href={`/r/${roomId}/recap/${g.gameId}`}><span>记录 {i + 1}</span><strong>{winnerName(g.winner, g.aborted)}</strong><ArrowRight size={18} aria-hidden /></Link>)}</div> : <p>暂无已结束对局</p>}</Modal>

@@ -11,6 +11,17 @@ async function setup(count = 8) { const f = await fixture(count); fixtures.push(
 afterEach(() => { while (fixtures.length) fixtures.pop()!.close(); });
 
 describe("identity and role projections", () => {
+  it("shares only the caller's avatar and keeps readiness until play starts", async () => {
+    const f = await setup();
+    await f.act({ type: "ready", ready: true }, 1);
+    await f.act({ type: "avatar", avatar: 32 }, 1);
+    const players = publicView(f.state()).players;
+    expect(players[1]).toMatchObject({ avatar: 32, ready: true });
+    expect(players[0]).not.toHaveProperty("avatar");
+    await f.start();
+    expect(publicView(f.state()).players[1]).toMatchObject({ avatar: 32 });
+    await expect(f.act({ type: "avatar", avatar: 3 }, 1)).rejects.toThrow("PHASE_MISMATCH");
+  });
   it("shows previous wolf knife targets only to living wolves without reporting whether the victim died", async () => {
     const f = await setup(); await f.begin();
     f.patch(room => { const target = room.members[7]!.id;

@@ -1,7 +1,7 @@
 import type { Game, RuleConfig, Seat } from "../game/types";
 import type { NarrationState } from "../narration/plan";
 
-export interface Member extends Seat { sessionHash: string; ready: boolean }
+export interface Member extends Seat { avatar?: number; sessionHash: string; ready: boolean }
 export interface Archive { game: Game; members: Member[]; expiresAt: number }
 export interface Room {
   schemaVersion: 1;

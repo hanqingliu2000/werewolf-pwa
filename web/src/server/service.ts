@@ -14,7 +14,7 @@ export const hashSession = (token: string) => createHash("sha256").update(token)
 export const mintSession = () => randomBytes(32).toString("base64url");
 const fingerprint = (input: unknown) => createHash("sha256").update(JSON.stringify(input)).digest("hex");
 const hostOperations = new Set(["configure", "kick", "start", "begin_night", "cue_ack", "pause", "resume", "abort", "restart", "day_draft", "day_confirm", "day_publish", "narration_mode", "announcement_done", "action_prompt", "sheriff_speech", "sheriff_complete"]);
-const lobbyOperations = new Set(["ready", "configure", "seat", "rename", "kick", "leave", "start"]);
+const lobbyOperations = new Set(["ready", "configure", "seat", "avatar", "rename", "kick", "leave", "start"]);
 
 export class RoomService {
   constructor(private readonly store: RoomStore, private readonly clock: () => number = Date.now,
@@ -346,9 +346,11 @@ export class RoomService {
       case "seat":
         requireRule(op.seat <= Object.values(room.config.roles).reduce((a, b) => a + b, 0), "SEAT_INVALID");
         requireRule(!room.members.some((p) => p.id !== member.id && p.seat === op.seat), "SEAT_TAKEN");
+        member.avatar ??= member.seat;
         member.seat = op.seat; member.ready = false;
         room.members.sort((a, b) => a.seat - b.seat);
         break;
+      case "avatar": member.avatar = op.avatar; break;
       case "rename": this.uniqueName(room, op.name, member.id); member.name = op.name; member.ready = false; break;
       case "leave":
         requireRule(member.id !== room.hostId, "HOST_CANNOT_LEAVE");

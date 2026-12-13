@@ -37,18 +37,22 @@ export function ConfigEditor({ value, onChange }: { value: RuleConfig; onChange:
     <details className="advanced"><summary>自定义配比</summary><div className="custom-counts">{ROLES.map((role) => <label key={role}>{roleNames[role]}<input aria-label={`${roleNames[role]}数量`} type="number" min="0" max={["seer", "witch", "guard", "hunter"].includes(role) ? 1 : 12} value={value.roles[role]} onChange={(e) => onChange({ ...value, roles: { ...value.roles, [role]: Number(e.target.value) } })} /></label>)}</div></details>
   </div>;
 }
+export function Avatar({ number }: { number: number }) {
+  return <img className="avatar" alt="" width="40" height="40" src={`/art/avatar-${number}.webp`} />;
+}
+
 export function SeatGrid({ marker, players, capacity, selected, ownId, onSelect, disabled, mode = "public", action = false }: {
   marker?: (id: string) => string | undefined;
-  players: { id: string; seat: number; name: string; alive?: boolean; ready?: boolean; revealedRole?: Role | null }[];
+  players: { id: string; seat: number; name: string; avatar?: number; alive?: boolean; ready?: boolean; revealedRole?: Role | null }[];
   capacity?: number; selected?: string | null; ownId?: string; onSelect?: (id: string | null, seat: number) => void;
   disabled?: (id: string) => boolean; mode?: "public" | "target" | "lobby"; action?: boolean;
 }) {
-  const slots: { id: string | null; seat: number; name: string; alive?: boolean; ready?: boolean; revealedRole?: Role | null }[] = Array.from({ length: capacity ?? players.length }, (_, i) => players.find((p) => p.seat === i + 1) ?? { id: null, seat: i + 1, name: "空座位" });
+  const slots: { id: string | null; seat: number; name: string; avatar?: number; alive?: boolean; ready?: boolean; revealedRole?: Role | null }[] = Array.from({ length: capacity ?? players.length }, (_, i) => players.find((p) => p.seat === i + 1) ?? { id: null, seat: i + 1, name: "空座位" });
   return <div className={`seat-grid ${mode}${action ? " action-targets" : ""}`} data-count={action ? slots.length : undefined} role={onSelect ? "group" : undefined} aria-label="玩家座位">{slots.map((p) => {
     const unavailable = p.id !== null && (p.alive === false || disabled?.(p.id));
     const badge = p.id && marker?.(p.id);
     const content = action ? <><span className="action-seat-top"><span className="seat-no">{String(p.seat).padStart(2, "0")}</span>{badge && <small>{badge}</small>}{p.id === selected ? <Check size={16} aria-hidden /> : p.alive === false ? <CircleX size={16} aria-hidden /> : p.id === ownId ? <span>本人</span> : null}</span><span className="seat-name">{p.name}</span></>
-      : <><span className="seat-no">{String(p.seat).padStart(2, "0")}</span><span className="seat-name">{p.name}</span><span className="seat-status">{p.id === ownId && <span className="seat-self">本人 · </span>}{p.id === null ? "待入场" : p.alive === false ? "已出局" : mode === "lobby" ? p.ready ? "已准备" : "未准备" : p.revealedRole ? roleNames[p.revealedRole] : "存活"}</span>{mode === "lobby" && p.id === null && <Plus className="seat-check" size={14}/>}{(mode === "lobby" ? p.ready : p.id != null && p.id === selected) && <Check className="seat-check" size={18} aria-hidden />}</>;
+      : <>{p.id && mode !== "target" && <Avatar number={p.avatar ?? p.seat} />}<span className="seat-no">{String(p.seat).padStart(2, "0")}</span><span className="seat-name">{p.name}</span><span className="seat-status">{p.id === ownId && <span className="seat-self">本人 · </span>}{p.id === null ? "待入场" : p.alive === false ? "已出局" : mode === "lobby" ? p.ready ? "已准备" : "未准备" : p.revealedRole ? roleNames[p.revealedRole] : "存活"}</span>{mode === "lobby" && p.id === null && <Plus className="seat-check" size={14}/>}{(mode === "lobby" ? p.ready : p.id != null && p.id === selected) && <Check className="seat-check" size={18} aria-hidden />}</>;
     return onSelect ? <button type="button" key={p.id ?? p.seat} className="seat" data-empty={!p.id} data-ready={p.ready} data-own={p.id === ownId || undefined} aria-label={`${p.seat}号 ${p.name}`} title={`${p.seat}号 ${p.name}${p.alive === false ? " · 已出局" : ""}`} aria-description={p.alive === false ? "已出局" : badge || (mode === "lobby" && p.id ? p.ready ? "已准备" : "未准备" : undefined)} aria-pressed={p.id !== null && selected === p.id} disabled={mode === "lobby" ? p.id !== null && p.id !== ownId : p.id === null || unavailable} onClick={() => onSelect(p.id, p.seat)}>{content}</button>
       : <div key={p.seat} title={`${p.seat}号 ${p.name}`} data-own={p.id === ownId || undefined} className={`seat ${p.alive === false ? "eliminated" : ""}`}>{content}</div>;
   })}</div>;

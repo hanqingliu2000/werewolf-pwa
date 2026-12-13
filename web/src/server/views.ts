@@ -35,7 +35,7 @@ export function publicView(room: Room) {
     narration: { ...(room.narration ?? defaultNarration()), version: room.narration?.version ?? NARRATION_VERSION },
     window: game?.window ? { openedAt: game.window.openedAt, deadline: game.window.deadline,
       remainingMs: game.window.remainingMs, ...(game.window.waiting ? { waiting: true } : {}) } : null,
-    players: room.members.map(({ id, seat, name, ready }) => ({ id, seat, name,
+    players: room.members.map(({ id, seat, name, ready, avatar }) => ({ id, seat, name, ...(avatar ? { avatar } : {}),
       ...(game ? { alive: !dead.has(id), revealedRole: hunters.has(id) ? "hunter" as const : null } : { ready }) })),
     ...(game?.phase === "end" && room.usage?.gameStartedAt != null
       ? { durationMs: Math.max(0, game.updatedAt - room.usage.gameStartedAt) } : {}),

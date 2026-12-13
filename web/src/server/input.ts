@@ -1,3 +1,4 @@
+import { AVATAR_COUNT } from "../avatars";
 import { z } from "zod";
 import { RuleError } from "../game/errors";
 import { NARRATION_VERSION } from "../narration/plan";
@@ -12,6 +13,7 @@ const operation = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("ready"), ready: z.boolean() }),
   z.strictObject({ type: z.literal("configure"), config: z.unknown() }),
   z.strictObject({ type: z.literal("seat"), seat: z.number().int().min(1).max(12) }),
+  z.strictObject({ type: z.literal("avatar"), avatar: z.number().int().min(1).max(AVATAR_COUNT) }),
   z.strictObject({ type: z.literal("rename"), name }),
   z.strictObject({ type: z.literal("kick"), playerId: id }), simple("leave"), simple("start"),
   simple("acknowledge"), simple("begin_night"), z.strictObject({ type: z.literal("cue_ack"), cueId: id.optional(), version: z.string().max(32).optional() }),

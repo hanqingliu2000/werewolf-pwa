@@ -1,142 +1,462 @@
 {
   "assets": [
     {
-      "name": "forest",
-      "path": "public/art/forest.webp",
-      "bytes": 201398,
-      "width": 1600,
-      "height": 900,
-      "sha256": "25724291185b88a334ac1d50b5155b0f9e1857edbe5351b3bdd7ed9f5aa3fe6b",
-      "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
-    },
-    {
-      "name": "cardback",
-      "path": "public/art/cardback.webp",
-      "bytes": 218174,
+      "name": "witch",
+      "path": "public/art/witch.webp",
+      "bytes": 129926,
       "width": 720,
       "height": 960,
-      "sha256": "348abc312217afb065c6959a8f40ab56d856165f0153dd70e7fbbe1f59a45f26",
+      "sha256": "47c63ec563a9de038dad422495cca6ef2493c8b558c6897b484d41a915392495",
       "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
+      "generatedOn": "2026-12-12"
     },
     {
       "name": "werewolf",
       "path": "public/art/werewolf.webp",
-      "bytes": 160020,
+      "bytes": 119676,
       "width": 720,
       "height": 960,
-      "sha256": "f80152e0512214ce00b4c74cc33e98c10e72e2214636b26341fbdc722c1efeef",
+      "sha256": "6b1d612f1eb8c09c263f6ab103ecce99c9dfef497ca5c48b4b452629e8c70f1f",
       "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
+      "generatedOn": "2026-12-12"
     },
     {
       "name": "seer",
       "path": "public/art/seer.webp",
-      "bytes": 147764,
+      "bytes": 135070,
       "width": 720,
       "height": 960,
-      "sha256": "b43eedaa896beedacf6086e37e1be512bb0668749735957a7f91c2afd1b990c9",
+      "sha256": "dfb417d4eddb04cdce0759fb97b63a608475a5b9acb13b9b829a2c88dd637528",
       "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
-    },
-    {
-      "name": "witch",
-      "path": "public/art/witch.webp",
-      "bytes": 135544,
-      "width": 720,
-      "height": 960,
-      "sha256": "f670aae366cce35eadf51f91d3deda0cafa114adbb9c6e91b7bb7eeaa6776baf",
-      "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
+      "generatedOn": "2026-12-12"
     },
     {
       "name": "guard",
       "path": "public/art/guard.webp",
-      "bytes": 173298,
+      "bytes": 147366,
       "width": 720,
       "height": 960,
-      "sha256": "d002ae068bcbb0c396971250cb692c42270a34b0e16717ce6042f9daa890b701",
+      "sha256": "609e3dbd827070bcfbea81ee948db745021ec0b7627e30163ed0f8a56ad50b62",
       "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
+      "generatedOn": "2026-12-12"
     },
     {
       "name": "hunter",
       "path": "public/art/hunter.webp",
-      "bytes": 132646,
+      "bytes": 136722,
       "width": 720,
       "height": 960,
-      "sha256": "cbb1127b2ad3e050bbb0af5d41c4032135b4a3f482eedeb93196917bfe9bcea3",
+      "sha256": "5fbfb56441d8013d0bdb7e1a6d7900c9dad484341bbd10a63548ddfc19dfee1b",
       "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
+      "generatedOn": "2026-12-12"
     },
     {
       "name": "villager",
       "path": "public/art/villager.webp",
-      "bytes": 137908,
+      "bytes": 140038,
       "width": 720,
       "height": 960,
-      "sha256": "a1976d968f3009398df961869cd4ecccc8870eea7a6c924ed3d86e9aa6f57b79",
+      "sha256": "953b7966f8a332f74bdee0f64a122bbaa30fb1dd78e396ef8e343586540b6543",
       "source": "built-in image_gen",
-      "generatedOn": "2026-10-07"
+      "generatedOn": "2026-12-12"
     },
     {
       "name": "day",
       "path": "public/art/day.webp",
-      "bytes": 92910,
-      "width": 619,
-      "height": 410,
-      "sha256": "ea1e0832a726d128be904776ad610b1defdd7602d66315ed39e74d7c8b9f0b0e",
+      "bytes": 117290,
+      "width": 1020,
+      "height": 508,
+      "sha256": "a4f2bc695f455d3e48b143a05b2538fbab0934c8b265339a333ef7a9d3b6b1d8",
       "source": "built-in image_gen",
       "generatedOn": "2026-12-12"
     },
     {
       "name": "night",
       "path": "public/art/night.webp",
-      "bytes": 70256,
-      "width": 619,
-      "height": 410,
-      "sha256": "f96a456cb7de21e4bcf397261527fe7ad2d203b5c3b67a496b77596eff3ce899",
+      "bytes": 83472,
+      "width": 1020,
+      "height": 508,
+      "sha256": "f09b5520bd177844b5e96c83d269ed24b6902fe186115a086efd235331d5690f",
       "source": "built-in image_gen",
       "generatedOn": "2026-12-12"
     },
     {
-      "name": "good",
-      "path": "public/art/good.webp",
-      "bytes": 100764,
-      "width": 619,
-      "height": 410,
-      "sha256": "9453e744e1d63f9e9a0d5719f50cd9ee8510af8b44cd5ad6d0104050fb51ba7f",
+      "name": "forest",
+      "path": "public/art/forest.webp",
+      "bytes": 115358,
+      "width": 1020,
+      "height": 508,
+      "sha256": "6428035d149cfb5bd4435eb06f6591aec9ac8220a5df9f7fbcc5f1fe7cb6b9aa",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "cardback",
+      "path": "public/art/cardback.webp",
+      "bytes": 73902,
+      "width": 623,
+      "height": 623,
+      "sha256": "9c982f92f76a0092c62770b6a803a1efbe6d22e2eeeac3e124b79cd98e9838a0",
       "source": "built-in image_gen",
       "generatedOn": "2026-12-12"
     },
     {
       "name": "wolf",
       "path": "public/art/wolf.webp",
-      "bytes": 61178,
-      "width": 619,
-      "height": 410,
-      "sha256": "2b1914ee09e8c6010b6f8735205111ad265f2c382583107f6c02bb952e379d45",
+      "bytes": 70486,
+      "width": 623,
+      "height": 623,
+      "sha256": "899e038f52b44b35b14744f7464962028f768d3c28be1878f9d509d6b9b835fd",
       "source": "built-in image_gen",
       "generatedOn": "2026-12-12"
     },
     {
       "name": "save",
       "path": "public/art/save.webp",
-      "bytes": 28934,
-      "width": 619,
-      "height": 410,
-      "sha256": "d8b8f5bab93068ce28601722fe5cb55570136d1a6e93eda2a143e68133d92cc6",
+      "bytes": 33592,
+      "width": 623,
+      "height": 623,
+      "sha256": "507b7acbadf4411676c7af7e4625f2c7dea2ed594a1f0c0bfb0932f434f4fc3f",
       "source": "built-in image_gen",
       "generatedOn": "2026-12-12"
     },
     {
       "name": "poison",
       "path": "public/art/poison.webp",
-      "bytes": 21622,
-      "width": 619,
-      "height": 410,
-      "sha256": "3bcd4838d93220d58dea3c68fe03f02701683c56f1502a4ef5b1440c1fea4f6a",
+      "bytes": 31248,
+      "width": 623,
+      "height": 623,
+      "sha256": "8c2fc184172ea01141c88f0ff20a3206d82ad91e73f996afaf2bef2a0f605ade",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-1",
+      "path": "public/art/avatar-1.webp",
+      "bytes": 6128,
+      "width": 144,
+      "height": 144,
+      "sha256": "43ec5e39758a536b3654b1a690b5d3657490a034f1258055583ca75b71103993",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-2",
+      "path": "public/art/avatar-2.webp",
+      "bytes": 6448,
+      "width": 144,
+      "height": 144,
+      "sha256": "6294f1a347aeb8450eb8d8ca0ed1f6b90acff96275870211c3fa024d66b012f3",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-3",
+      "path": "public/art/avatar-3.webp",
+      "bytes": 6248,
+      "width": 144,
+      "height": 144,
+      "sha256": "4efb9dbd4c0a2f5de8ed9c814fc6349016b723de57354db4f9d1e4b9b6c3d25f",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-4",
+      "path": "public/art/avatar-4.webp",
+      "bytes": 6018,
+      "width": 144,
+      "height": 144,
+      "sha256": "719965af3b547178a27a9259dc4fbb3db31861559f43e48867e59d6be6709315",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-5",
+      "path": "public/art/avatar-5.webp",
+      "bytes": 6318,
+      "width": 144,
+      "height": 144,
+      "sha256": "aa4de2874aa893c6d2e4c6bda729ece417414f4f9a3fe83c86411774d7c9883b",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-6",
+      "path": "public/art/avatar-6.webp",
+      "bytes": 6026,
+      "width": 144,
+      "height": 144,
+      "sha256": "70b8fe735395342a222df4984a3b27f9f3ef2de0ed65929250ec577cf3b7d75c",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-7",
+      "path": "public/art/avatar-7.webp",
+      "bytes": 6384,
+      "width": 144,
+      "height": 144,
+      "sha256": "9506af820b8b74938e4b1255d1f6be889bd517e639fa2f70a0f52ce4b13a5fe5",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-8",
+      "path": "public/art/avatar-8.webp",
+      "bytes": 6738,
+      "width": 144,
+      "height": 144,
+      "sha256": "9126e113cf904712fca18294bcef91398a993484a27aef6d9fe0b85b056bd77e",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-9",
+      "path": "public/art/avatar-9.webp",
+      "bytes": 6244,
+      "width": 144,
+      "height": 144,
+      "sha256": "08b768f7315bac86c7c5636f2409ba83c1b104c976ac9658b6ae47857632a350",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-10",
+      "path": "public/art/avatar-10.webp",
+      "bytes": 6802,
+      "width": 144,
+      "height": 144,
+      "sha256": "a7a07377d9e72c16220c1e9d3ae62fd581a3285c0ccd99c3ac02ad1840554e1b",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-11",
+      "path": "public/art/avatar-11.webp",
+      "bytes": 6126,
+      "width": 144,
+      "height": 144,
+      "sha256": "eb4ddf11428943edc9e01a5c754aa3ead7099388f499c54c284e1e6bc4c4b91f",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-12",
+      "path": "public/art/avatar-12.webp",
+      "bytes": 6718,
+      "width": 144,
+      "height": 144,
+      "sha256": "3bb106e64eab2b276f87a6f25c188d59c7d67d776b212e3eed4b1d9490df69b1",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-13",
+      "path": "public/art/avatar-13.webp",
+      "bytes": 6042,
+      "width": 144,
+      "height": 144,
+      "sha256": "299c102b7903858d9a12288d47397a1f8c793c0475dae9e51fc525f6c9c20900",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-14",
+      "path": "public/art/avatar-14.webp",
+      "bytes": 6934,
+      "width": 144,
+      "height": 144,
+      "sha256": "3a49fcac3591ffc52839de7696bbc15fcf3c88a628a12fc80abd9caa8cfdd7a0",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-15",
+      "path": "public/art/avatar-15.webp",
+      "bytes": 6716,
+      "width": 144,
+      "height": 144,
+      "sha256": "f9cb36a89f2dd8e7173c2bbd9d545dbe6771698e53643ac8ff03f390ddded8a8",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-16",
+      "path": "public/art/avatar-16.webp",
+      "bytes": 7576,
+      "width": 144,
+      "height": 144,
+      "sha256": "012bfe00600682a358a6800cf63405f28c9a61e7cfebb880748912bb0755bb9d",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-17",
+      "path": "public/art/avatar-17.webp",
+      "bytes": 6870,
+      "width": 144,
+      "height": 144,
+      "sha256": "9ddade4116aa5ada7a39a2e8cd55a6b162774b5fc1c341a8386520385a8974eb",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-18",
+      "path": "public/art/avatar-18.webp",
+      "bytes": 6548,
+      "width": 144,
+      "height": 144,
+      "sha256": "03b695d5099f8869912fe45091e867f10dd03c2550cf408377bf4d996e48ea55",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-19",
+      "path": "public/art/avatar-19.webp",
+      "bytes": 7162,
+      "width": 144,
+      "height": 144,
+      "sha256": "f898928d5457afd8128af9f4b289219d3bf590adbd3938d01b4c7f0f7c6c03cb",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-20",
+      "path": "public/art/avatar-20.webp",
+      "bytes": 7592,
+      "width": 144,
+      "height": 144,
+      "sha256": "3e5501118b06a869619d189df846fea60e616462867d4f46f717bd2aefdba147",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-21",
+      "path": "public/art/avatar-21.webp",
+      "bytes": 6096,
+      "width": 144,
+      "height": 144,
+      "sha256": "fdd7e4ca198db67fc3288fdf4f87304d3c9479913b5f0edad456a43ce693aa23",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-22",
+      "path": "public/art/avatar-22.webp",
+      "bytes": 7372,
+      "width": 144,
+      "height": 144,
+      "sha256": "0282348528e0a861a53ae2be522798744ec046caff1416650ef68da2c52a7b87",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-23",
+      "path": "public/art/avatar-23.webp",
+      "bytes": 7042,
+      "width": 144,
+      "height": 144,
+      "sha256": "48b2168853473fcebf4b5b43d13edf435906e99d7e74843d0762d5ff73c26be0",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-24",
+      "path": "public/art/avatar-24.webp",
+      "bytes": 6890,
+      "width": 144,
+      "height": 144,
+      "sha256": "065ca82dfae03370c385190f4e0ff25f2bd45adfbcf66e74666d82ae086b6005",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-25",
+      "path": "public/art/avatar-25.webp",
+      "bytes": 7582,
+      "width": 144,
+      "height": 144,
+      "sha256": "b1e4259792deb0a09bd61edaa64ca3566c2e6fe1727b1680cf9ec087e5520037",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-26",
+      "path": "public/art/avatar-26.webp",
+      "bytes": 7050,
+      "width": 144,
+      "height": 144,
+      "sha256": "2fa9ef995dca2cda4126b12a957abb1b6287ab81f65a137c52be4db61f7bdc84",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-27",
+      "path": "public/art/avatar-27.webp",
+      "bytes": 6854,
+      "width": 144,
+      "height": 144,
+      "sha256": "327c334bf10a21f4ddac08ada510e93595a47601c8ed7b6c8910e3808b09582d",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-28",
+      "path": "public/art/avatar-28.webp",
+      "bytes": 7426,
+      "width": 144,
+      "height": 144,
+      "sha256": "07e700c6a1f85377c066803abc9a63297974ca02de3d2f5ce3646f5aaa6d4d8e",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-29",
+      "path": "public/art/avatar-29.webp",
+      "bytes": 6000,
+      "width": 144,
+      "height": 144,
+      "sha256": "fb8a3c0b980f7717156b6bf4216208b4796c946d6c22dcc11ca1edcbc5e079a4",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-30",
+      "path": "public/art/avatar-30.webp",
+      "bytes": 7292,
+      "width": 144,
+      "height": 144,
+      "sha256": "26d4502788fbc21732a5e8b1ed533a51880e72b9f788ea590036c049d9aa1eec",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-31",
+      "path": "public/art/avatar-31.webp",
+      "bytes": 6964,
+      "width": 144,
+      "height": 144,
+      "sha256": "c682559a27b453359a481d45d44be187dec354274f95fa0d266df313b9e82afc",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "avatar-32",
+      "path": "public/art/avatar-32.webp",
+      "bytes": 7454,
+      "width": 144,
+      "height": 144,
+      "sha256": "e07f4186e5a62b3ccc2953a7a45f363c792b341e31e63477e7866bd272610e88",
+      "source": "built-in image_gen",
+      "generatedOn": "2026-12-12"
+    },
+    {
+      "name": "good",
+      "path": "public/art/good.webp",
+      "bytes": 117290,
+      "width": 1020,
+      "height": 508,
+      "sha256": "a4f2bc695f455d3e48b143a05b2538fbab0934c8b265339a333ef7a9d3b6b1d8",
       "source": "built-in image_gen",
       "generatedOn": "2026-12-12"
     }
